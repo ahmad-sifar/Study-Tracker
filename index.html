@@ -138,6 +138,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     <select id="groupSwitcher">
       <option value="">Switch Group</option>
     </select>
+    <button id="manageGroupsBtn" class="secondary">
+  👥 Manage Groups / Create Group
+    </button>
 
     <hr>
     <div class="row">
@@ -262,6 +265,15 @@ function showSection(section){
   });
   $(section).classList.remove("hidden");
 }
+  /* MANAGE GROUPS BUTTON */
+$("manageGroupsBtn").addEventListener("click", async () => {
+  try {
+    await loadMyGroups();
+    showSection("groupSection");
+  } catch (error) {
+    message("groupMessage", error.message);
+  }
+});
 
 function escapeHTML(value){
   return String(value??"").replace(/[&<>"']/g,char=>({
