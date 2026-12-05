@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>DU Study Squad</title>
+
+<style>
+:root{
+  font-family:system-ui,-apple-system,Segoe UI,sans-serif;
+  --bg:#f3f6fc;--card:#fff;--text:#172033;
+  --muted:#68778e;--border:#e5ebf5;
+  --soft:#edf3ff;--primary:#3568df;
+}
+body.dark{
+  --bg:#101827;--card:#182438;--text:#e8eef9;
+  --muted:#a4b1c5;--border:#2a3a52;
+  --soft:#223756;--primary:#4779e8;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:15px 12px 35px;background:var(--bg);color:var(--text);min-height:100vh}
+.wrap{max-width:850px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;margin:12px 0 22px;gap:12px}
+h1{font-size:clamp(25px,5vw,34px);margin:0 0 6px}
+h2{font-size:19px;margin:0 0 14px}
+h3{font-size:16px;margin:0 0 8px}
+p{color:var(--muted);line-height:1.6}
+.card{background:var(--card);border:1px solid var(--border);border-radius:19px;padding:18px;margin:15px 0;box-shadow:0 7px 25px #243b6010}
+input,select,button{width:100%;padding:13px 14px;border-radius:12px;font:inherit;margin:7px 0}
+input,select{border:1px solid var(--border);background:var(--bg);color:var(--text);outline:none}
+input:focus,select:focus{border-color:var(--primary)}
+button{border:0;background:var(--primary);color:white;font-weight:700;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.secondary{background:var(--soft);color:var(--primary)}
+button.danger{background:#fff0ef;color:#bd342c}
+.row{display:flex;gap:9px;align-items:center}
+.row>*{flex:1;min-width:0}
+.small{font-size:13px;color:var(--muted)}
+.hidden{display:none!important}
+.center{text-align:center}
+.timer{font-size:clamp(38px,10vw,58px);font-weight:800;text-align:center;letter-spacing:2px;margin:15px 0;font-variant-numeric:tabular-nums}
+.status{display:inline-block;background:#e1f7ed;color:#08784f;border-radius:30px;padding:6px 12px;font-size:12px;font-weight:700}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:5px 0 10px;position:sticky;top:0;z-index:5;background:var(--bg)}
+.nav button{white-space:nowrap;width:auto;padding:10px 14px;margin:0}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:var(--soft);border-radius:14px;padding:15px}
+.stat strong{display:block;font-size:23px;margin-top:5px}
+.item{padding:12px 0;border-bottom:1px solid var(--border)}
+.item:last-child{border:0}
+.itemtop{display:flex;justify-content:space-between;gap:10px}
+.tag{font-size:11px;padding:4px 8px;border-radius:20px;background:var(--soft);color:var(--primary)}
+hr{border:0;border-top:1px solid var(--border);margin:15px 0}
+.code{font-size:17px;font-weight:800;letter-spacing:2px;word-break:break-all}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:480px){
+  .card{padding:15px}
+  .row{flex-wrap:wrap}
+  .row>*{flex:1 1 100%}
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <h1>📚 DU Study Squad</h1>
+    <div class="small">Study together. Grow together.</div>
+  </div>
+  <button id="themeBtn" class="secondary" style="width:auto">🌙</button>
+</header>
+
+<!-- AUTH -->
+<section id="authSection">
+  <div class="card">
+    <h2>Welcome Back 👋</h2>
+    <p>Login করে তোমার Study Squad-এ প্রবেশ করো।</p>
+    <input id="loginEmail" type="email" placeholder="Email address">
+    <input id="loginPassword" type="password" placeholder="Password">
+    <button id="loginBtn">Login</button>
+    <hr>
+    <h3>নতুন Account তৈরি করো</h3>
+    <input id="regName" placeholder="Your name">
+    <input id="regPhone" type="tel" placeholder="Mobile number (optional)">
+    <input id="regEmail" type="email" placeholder="Email address">
+    <input id="regPassword" type="password" placeholder="Password (6+ characters)">
+    <button id="registerBtn" class="secondary">Create Account</button>
+    <p id="authMessage" class="small"></p>
+  </div>
+</section>
+
+<!-- GROUP SECTION -->
+<section id="groupSection" class="hidden">
+  <div class="card">
+    <h2>👥 Your Study Groups</h2>
+
+    <h3>Create New Group</h3>
+    <input id="newGroupName" placeholder="Group name">
+    <button id="createGroupBtn">+ Create Group</button>
+
+    <hr>
+    <h3>Join Existing Group</h3>
+    <input id="joinGroupId" placeholder="Group ID">
+    <input id="joinInviteCode" placeholder="Invite Code">
+    <button id="joinGroupBtn" class="secondary">Join Group</button>
+
+    <hr>
+    <h3>📚 My Groups</h3>
+    <select id="myGroupsSelect">
+      <option value="">Select a Group</option>
+    </select>
+    <button id="openSelectedGroupBtn" class="secondary">Open Selected Group</button>
+    <p id="groupMessage" class="small"></p>
+  </div>
+</section>
+
+<!-- MAIN APP -->
+<section id="appSection" class="hidden">
+
+  <div class="nav">
+    <button class="secondary" data-target="timerCard">⏱ Timer</button>
+    <button class="secondary" data-target="liveCard">🟢 Live</button>
+    <button class="secondary" data-target="leaderCard">🏆 Leaderboard</button>
+    <button class="secondary" data-target="historyCard">📖 History</button>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <h2 id="groupTitle">Study Group</h2>
+        <div class="small" id="groupDetails"></div>
+      </div>
+      <button id="copyInviteBtn" class="secondary" style="width:auto">Copy Invite</button>
+    </div>
+
+    <select id="groupSwitcher">
+      <option value="">Switch Group</option>
+    </select>
+
+    <hr>
+    <div class="row">
+      <div>
+        <div class="small">Group ID</div>
+        <div class="code" id="showGroupId"></div>
+      </div>
+      <button id="leaveBtn" class="danger" style="width:auto">Logout</button>
+    </div>
+  </div>
+
+  <!-- TIMER -->
+  <div class="card center" id="timerCard">
+    <h2>⏱ Study Timer</h2>
+    <p>Subject ও Chapter নির্বাচন করে পড়াশোনা শুরু করো।</p>
+    <select id="subject">
+      <option value="">Select Subject</option>
+      <option value="Physics">Physics</option>
+      <option value="Chemistry">Chemistry</option>
+      <option value="Math">Math</option>
+      <option value="Biology">Biology</option>
+      <option value="English">English</option>
+    </select>
+    <input id="chapter" placeholder="Chapter / Topic">
+    <div class="timer" id="timerDisplay">00:00:00</div>
+    <div class="row">
+      <button id="startBtn">▶ Start Study</button>
+      <button id="stopBtn" class="danger" disabled>■ Finish</button>
+    </div>
+    <p id="timerMessage" class="small"></p>
+  </div>
+
+  <!-- STATS -->
+  <div class="card">
+    <h2>📊 Today's Overview</h2>
+    <div class="statgrid">
+      <div class="stat">
+        <div class="small">Today's Study Time</div>
+        <strong id="todayTime">0m</strong>
+      </div>
+      <div class="stat">
+        <div class="small">Total Sessions</div>
+        <strong id="todaySessions">0</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="liveCard">
+    <h2>🟢 Live Study Status</h2>
+    <div id="liveList"><p class="small">Loading...</p></div>
+  </div>
+
+  <div class="card" id="leaderCard">
+    <h2>🏆 Daily Leaderboard</h2>
+    <div id="leaderList"><p class="small">Loading...</p></div>
+  </div>
+
+  <div class="card" id="historyCard">
+    <h2>📖 Recent Study History</h2>
+    <div id="historyList"><p class="small">Loading...</p></div>
+  </div>
+
+</section>
+
+<footer>DU Study Squad • Keep learning, keep growing ❤️</footer>
+</div>
+
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+
+import {
+  getAuth,createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,signOut,
+  onAuthStateChanged,updateProfile
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+import {
+  getDatabase,ref,set,get,update,push,
+  onValue,remove,onDisconnect
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+/* FIREBASE CONFIG */
+const firebaseConfig = {
+  apiKey: "AIzaSyCXCR_4CepyoK9NNs466AesBuyVgbVJNGo",
+  authDomain: "study-tracker-3b378.firebaseapp.com",
+  databaseURL: "https://study-tracker-3b378-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "study-tracker-3b378",
+  storageBucket: "study-tracker-3b378.firebasestorage.app",
+  messagingSenderId: "900057936055",
+  appId: "1:900057936055:web:40d39ceb4fbe7886c9dd32",
+  measurementId: "G-97YT1RFPGJ"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+const $ = id => document.getElementById(id);
+
+let currentUser=null;
+let currentGroup=null;
+let groupData=null;
+let userName="";
+let myGroupIds=[];
+
+let timerInterval=null;
+let startedAt=null;
+let running=false;
+
+let presenceData={};
+let sessionsData={};
+let membersData={};
+let unsubscribe=[];
+
+function message(id,text){
+  $(id).textContent=text;
+}
+
+function showSection(section){
+  ["authSection","groupSection","appSection"].forEach(id=>{
+    $(id).classList.add("hidden");
+  });
+  $(section).classList.remove("hidden");
+}
+
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[char]);
+}
+
+function formatTime(seconds){
+  seconds=Math.max(0,Math.floor(seconds));
+  const h=Math.floor(seconds/3600);
+  const m=Math.floor((seconds%3600)/60);
+  const s=seconds%60;
+  return [h,m,s].map(n=>String(n).padStart(2,"0")).join(":");
+}
+
+function formatDuration(seconds){
+  seconds=Math.max(0,Math.floor(seconds));
+  const h=Math.floor(seconds/3600);
+  const m=Math.floor((seconds%3600)/60);
+  return h>0?`${h}h ${m}m`:`${m}m`;
+}
+
+function localDayStart(){
+  const d=new Date();
+  d.setHours(0,0,0,0);
+  return d.getTime();
+}
+
+function randomCode(length){
+  const chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let result="";
+  for(let i=0;i<length;i++){
+    result+=chars[Math.floor(Math.random()*chars.length)];
+  }
+  return result;
+}
+
+function clearListeners(){
+  unsubscribe.forEach(fn=>fn());
+  unsubscribe=[];
+}
+
+function stopLocalTimer(){
+  clearInterval(timerInterval);
+  timerInterval=null;
+  running=false;
+  startedAt=null;
+  $("timerDisplay").textContent="00:00:00";
+  $("startBtn").disabled=false;
+  $("stopBtn").disabled=true;
+}
+
+/* REGISTER */
+$("registerBtn").addEventListener("click",async()=>{
+  const name=$("regName").value.trim();
+  const email=$("regEmail").value.trim();
+  const password=$("regPassword").value;
+
+  if(!name||!email||password.length<6){
+    message("authMessage","নাম, Email এবং কমপক্ষে ৬ অক্ষরের Password দাও।");
+    return;
+  }
+
+  try{
+    $("registerBtn").disabled=true;
+    const result=await createUserWithEmailAndPassword(auth,email,password);
+    await updateProfile(result.user,{displayName:name});
+    userName=name;
+    message("authMessage","Account তৈরি হয়েছে!");
+  }catch(error){
+    message("authMessage",error.message);
+  }finally{
+    $("registerBtn").disabled=false;
+  }
+});
+
+/* LOGIN */
+$("loginBtn").addEventListener("click",async()=>{
+  const email=$("loginEmail").value.trim();
+  const password=$("loginPassword").value;
+
+  if(!email||!password){
+    message("authMessage","Email এবং Password দাও।");
+    return;
+  }
+
+  try{
+    $("loginBtn").disabled=true;
+    await signInWithEmailAndPassword(auth,email,password);
+  }catch(error){
+    message("authMessage",error.message);
+  }finally{
+    $("loginBtn").disabled=false;
+  }
+});
+
+/* LOAD USER GROUPS */
+async function loadMyGroups(){
+  if(!currentUser)return;
+
+  const snap=await get(ref(db,`userGroups/${currentUser.uid}`));
+  myGroupIds=snap.exists()?Object.keys(snap.val()):[];
+
+  await renderGroupSelectors();
+}
+
+/* GROUP SELECTORS */
+async function renderGroupSelectors(){
+  const selectors=[$("myGroupsSelect"),$("groupSwitcher")];
+
+  selectors.forEach(select=>{
+    select.innerHTML='<option value="">Select a Group</option>';
+  });
+
+  for(const groupId of myGroupIds){
+    try{
+      const snap=await get(ref(db,`groups/${groupId}/meta`));
+      if(!snap.exists())continue;
+
+      const name=snap.val().name||groupId;
+
+      selectors.forEach(select=>{
+        const option=document.createElement("option");
+        option.value=groupId;
+        option.textContent=name;
+        if(groupId===currentGroup)option.selected=true;
+        select.appendChild(option);
+      });
+    }catch(error){
+      console.log("Group selector:",error);
+    }
+  }
+}
+
+/* AUTH STATE */
+onAuthStateChanged(auth,async user=>{
+  currentUser=user;
+
+  if(!user){
+    clearListeners();
+    currentGroup=null;
+    groupData=null;
+    myGroupIds=[];
+    stopLocalTimer();
+    showSection("authSection");
+    return;
+  }
+
+  userName=user.displayName||user.email.split("@")[0];
+  showSection("groupSection");
+
+  try{
+    await loadMyGroups();
+
+    const stored=localStorage.getItem("duStudyGroup");
+
+    if(stored){
+      const membership=await get(
+        ref(db,`groups/${stored}/members/${user.uid}`)
+      );
+
+      if(membership.exists()){
+        await openGroup(stored);
+      }
+    }
+  }catch(error){
+    console.log("Group restore:",error);
+  }
+});
+
+/* CREATE GROUP */
+$("createGroupBtn").addEventListener("click",async()=>{
+  if(!currentUser)return;
+
+  const name=$("newGroupName").value.trim();
+  if(!name){
+    message("groupMessage","Group name লিখো।");
+    return;
+  }
+
+  try{
+    $("createGroupBtn").disabled=true;
+
+    const groupId=randomCode(8);
+    const inviteCode=randomCode(10);
+    const now=Date.now();
+
+    // Create group information
+    await set(ref(db,`groups/${groupId}/meta`),{
+      name,
+      ownerUid:currentUser.uid,
+      inviteCode,
+      createdAt:now
+    });
+
+    // Create invite code mapping
+    await set(ref(db,`inviteCodes/${inviteCode}`),groupId);
+
+    // Add owner as member
+    await set(ref(db,`groups/${groupId}/members/${currentUser.uid}`),{
+      uid:currentUser.uid,
+      name:userName,
+      email:currentUser.email,
+      inviteCode,
+      joinedAt:now
+    });
+
+    // Add group to user's group list
+    await set(ref(db,`userGroups/${currentUser.uid}/${groupId}`),{
+      name,
+      joinedAt:now
+    });
+
+    $("newGroupName").value="";
+    await loadMyGroups();
+    await openGroup(groupId);
+
+    message("groupMessage","Group তৈরি হয়েছে!");
+
+  }catch(error){
+    message("groupMessage","Group তৈরি হয়নি: "+error.message);
+  }finally{
+    $("createGroupBtn").disabled=false;
+  }
+});
+
+/* JOIN GROUP */
+$("joinGroupBtn").addEventListener("click",async()=>{
+  if(!currentUser)return;
+
+  const groupId=$("joinGroupId").value.trim().toUpperCase();
+  const inviteCode=$("joinInviteCode").value.trim().toUpperCase();
+
+  if(!groupId||!inviteCode){
+    message("groupMessage","Group ID ও Invite Code দুটোই দাও।");
+    return;
+  }
+
+  try{
+    $("joinGroupBtn").disabled=true;
+
+    // Validate invite code
+    const codeSnap=await get(ref(db,`inviteCodes/${inviteCode}`));
+
+    if(!codeSnap.exists()||codeSnap.val()!==groupId){
+      throw new Error("Group ID অথবা Invite Code সঠিক নয়।");
+    }
+
+    const memberRef=ref(db,`groups/${groupId}/members/${currentUser.uid}`);
+    const existing=await get(memberRef);
+
+    if(!existing.exists()){
+      await set(memberRef,{
+        uid:currentUser.uid,
+        name:userName,
+        email:currentUser.email,
+        inviteCode,
+        joinedAt:Date.now()
+      });
+    }
+
+    // Add group to user's list
+    await set(ref(db,`userGroups/${currentUser.uid}/${groupId}`),{
+      name:groupId,
+      joinedAt:Date.now()
+    });
+
+    $("joinGroupId").value="";
+    $("joinInviteCode").value="";
+
+    await loadMyGroups();
+    await openGroup(groupId);
+
+    message("groupMessage","Group-এ Join সফল হয়েছে!");
+
+  }catch(error){
+    message("groupMessage",error.message);
+  }finally{
+    $("joinGroupBtn").disabled=false;
+  }
+});
+
+/* OPEN GROUP */
+async function openGroup(groupId){
+  if(running)await finishStudy();
+
+  clearListeners();
+  stopLocalTimer();
+
+  const memberSnap=await get(
+    ref(db,`groups/${groupId}/members/${currentUser.uid}`)
+  );
+
+  if(!memberSnap.exists()){
+    throw new Error("তুমি এই Group-এর Member নও।");
+  }
+
+  const metaSnap=await get(ref(db,`groups/${groupId}/meta`));
+
+  if(!metaSnap.exists()){
+    throw new Error("Group পাওয়া যায়নি।");
+  }
+
+  currentGroup=groupId;
+  groupData=metaSnap.val();
+  userName=memberSnap.val().name||userName;
+
+  // Add old joined groups to the new group index
+  await set(ref(db,`userGroups/${currentUser.uid}/${groupId}`),{
+    name:groupData.name||groupId,
+    joinedAt:memberSnap.val().joinedAt||Date.now()
+  });
+
+  if(!myGroupIds.includes(groupId)){
+    myGroupIds.push(groupId);
+  }
+
+  localStorage.setItem("duStudyGroup",groupId);
+
+  // Old group invite code migration
+  if(groupData.ownerUid===currentUser.uid&&groupData.inviteCode){
+    const oldCodeRef=ref(db,`inviteCodes/${groupData.inviteCode}`);
+    const oldCodeSnap=await get(oldCodeRef);
+
+    if(!oldCodeSnap.exists()){
+      await set(oldCodeRef,groupId);
+    }
+  }
+
+  $("groupTitle").textContent=groupData.name||"Study Group";
+  $("groupDetails").textContent="👤 "+userName;
+  $("showGroupId").textContent=groupId;
+
+  await renderGroupSelectors();
+  showSection("appSection");
+
+  const presenceRef=ref(db,`groups/${groupId}/presence`);
+  unsubscribe.push(onValue(presenceRef,snapshot=>{
+    presenceData=snapshot.val()||{};
+    renderLive();
+  },error=>console.log(error)));
+
+  const sessionsRef=ref(db,`groups/${groupId}/sessions`);
+  unsubscribe.push(onValue(sessionsRef,snapshot=>{
+    sessionsData=snapshot.val()||{};
+    renderHistory();
+    renderLeaderboard();
+    renderStats();
+  },error=>console.log(error)));
+
+  const membersRef=ref(db,`groups/${groupId}/members`);
+  unsubscribe.push(onValue(membersRef,snapshot=>{
+    membersData=snapshot.val()||{};
+    renderLive();
+    renderLeaderboard();
+  },error=>console.log(error)));
+}
+
+/* OPEN SELECTED GROUP */
+$("openSelectedGroupBtn").addEventListener("click",async()=>{
+  const groupId=$("myGroupsSelect").value;
+  if(!groupId)return;
+
+  try{
+    await openGroup(groupId);
+  }catch(error){
+    message("groupMessage",error.message);
+  }
+});
+
+/* SWITCH GROUP */
+$("groupSwitcher").addEventListener("change",async()=>{
+  const groupId=$("groupSwitcher").value;
+  if(!groupId||groupId===currentGroup)return;
+
+  try{
+    await openGroup(groupId);
+  }catch(error){
+    message("timerMessage",error.message);
+  }
+});
+
+/* START TIMER */
+$("startBtn").addEventListener("click",async()=>{
+  if(!currentGroup||!currentUser)return;
+
+  const subject=$("subject").value;
+  const chapter=$("chapter").value.trim();
+
+  if(!subject){
+    message("timerMessage","একটি Subject নির্বাচন করো।");
+    return;
+  }
+
+  if(running)return;
+
+  try{
+    $("startBtn").disabled=true;
+    startedAt=Date.now();
+
+    const presenceRef=ref(
+      db,`groups/${currentGroup}/presence/${currentUser.uid}`
+    );
+
+    await onDisconnect(presenceRef).remove();
+
+    await set(presenceRef,{
+      uid:currentUser.uid,
+      name:userName,
+      subject,
+      chapter,
+      startedAt
+    });
+
+    running=true;
+    $("stopBtn").disabled=false;
+    message("timerMessage","তোমার Study Session চলছে! 📚");
+
+    timerInterval=setInterval(updateTimerDisplay,1000);
+    updateTimerDisplay();
+
+  }catch(error){
+    $("startBtn").disabled=false;
+    message("timerMessage","Timer চালু হয়নি: "+error.message);
+  }
+});
+
+function updateTimerDisplay(){
+  if(!startedAt)return;
+  $("timerDisplay").textContent=formatTime((Date.now()-startedAt)/1000);
+}
+
+/* FINISH TIMER */
+$("stopBtn").addEventListener("click",finishStudy);
+
+async function finishStudy(){
+  if(!running||!startedAt||!currentGroup||!currentUser)return;
+
+  const endedAt=Date.now();
+  const duration=Math.floor((endedAt-startedAt)/1000);
+
+  clearInterval(timerInterval);
+  timerInterval=null;
+  running=false;
+
+  $("stopBtn").disabled=true;
+  $("startBtn").disabled=false;
+
+  try{
+    await remove(ref(
+      db,`groups/${currentGroup}/presence/${currentUser.uid}`
+    ));
+
+    if(duration>0){
+      const sessionRef=push(ref(db,`groups/${currentGroup}/sessions`));
+
+      await set(sessionRef,{
+        uid:currentUser.uid,
+        name:userName,
+        subject:$("subject").value,
+        chapter:$("chapter").value.trim(),
+        startedAt,
+        endedAt,
+        duration
+      });
+    }
+
+    message("timerMessage","Session সংরক্ষণ হয়েছে! 🎉");
+
+  }catch(error){
+    message("timerMessage","Session সংরক্ষণে সমস্যা: "+error.message);
+  }
+
+  startedAt=null;
+  $("timerDisplay").textContent="00:00:00";
+}
+
+/* LIVE STUDY */
+function renderLive(){
+  const entries=Object.values(presenceData);
+
+  if(!entries.length){
+    $("liveList").innerHTML='<p class="small">এখন কেউ পড়াশোনা করছে না।</p>';
+    return;
+  }
+
+  $("liveList").innerHTML=entries.map(item=>{
+    const elapsed=Math.floor((Date.now()-item.startedAt)/1000);
+
+    return `
+      <div class="item">
+        <div class="itemtop">
+          <strong>${escapeHTML(item.name)}</strong>
+          <span class="status">● Studying</span>
+        </div>
+        <div class="small">
+          ${escapeHTML(item.subject||"")}
+          ${item.chapter?" • "+escapeHTML(item.chapter):""}
+        </div>
+        <strong>${formatTime(elapsed)}</strong>
+      </div>
+    `;
+  }).join("");
+}
+
+/* LEADERBOARD */
+function renderLeaderboard(){
+  const todayStart=localDayStart();
+  const scores={};
+
+  Object.values(membersData).forEach(member=>{
+    if(member.uid){
+      scores[member.uid]={
+        name:member.name||"Member",
+        duration:0,
+        sessions:0
+      };
+    }
+  });
+
+  Object.values(sessionsData).forEach(session=>{
+    if(!session.uid||!session.endedAt)return;
+
+    if(session.endedAt>=todayStart){
+      if(!scores[session.uid]){
+        scores[session.uid]={
+          name:session.name||"Member",
+          duration:0,
+          sessions:0
+        };
+      }
+
+      scores[session.uid].duration+=Number(session.duration)||0;
+      scores[session.uid].sessions++;
+    }
+  });
+
+  const sorted=Object.values(scores).sort(
+    (a,b)=>b.duration-a.duration
+  );
+
+  if(!sorted.length){
+    $("leaderList").innerHTML='<p class="small">এখনো কোনো Data নেই।</p>';
+    return;
+  }
+
+  $("leaderList").innerHTML=sorted.map((person,index)=>`
+    <div class="item">
+      <div class="itemtop">
+        <strong>${index+1}. ${escapeHTML(person.name)}</strong>
+        <strong>${formatDuration(person.duration)}</strong>
+      </div>
+      <div class="small">${person.sessions} Sessions</div>
+    </div>
+  `).join("");
+}
+
+/* HISTORY */
+function renderHistory(){
+  const sessions=Object.values(sessionsData)
+    .sort((a,b)=>(b.endedAt||0)-(a.endedAt||0))
+    .slice(0,15);
+
+  if(!sessions.length){
+    $("historyList").innerHTML='<p class="small">এখনো কোনো Study History নেই।</p>';
+    return;
+  }
+
+  $("historyList").innerHTML=sessions.map(session=>{
+    const date=new Date(session.endedAt||Date.now());
+
+    return `
+      <div class="item">
+        <div class="itemtop">
+          <strong>${escapeHTML(session.name||"Member")}</strong>
+          <span class="tag">${formatDuration(session.duration)}</span>
+        </div>
+        <div>
+          ${escapeHTML(session.subject||"")}
+          ${session.chapter?" • "+escapeHTML(session.chapter):""}
+        </div>
+        <div class="small">${date.toLocaleString()}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+/* TODAY STATS */
+function renderStats(){
+  const todayStart=localDayStart();
+  let total=0,count=0;
+
+  Object.values(sessionsData).forEach(session=>{
+    if(session.uid===currentUser?.uid&&session.endedAt>=todayStart){
+      total+=Number(session.duration)||0;
+      count++;
+    }
+  });
+
+  $("todayTime").textContent=formatDuration(total);
+  $("todaySessions").textContent=count;
+}
+
+/* REFRESH LIVE TIMER */
+setInterval(()=>{
+  if(Object.keys(presenceData).length)renderLive();
+},1000);
+
+/* COPY INVITE */
+$("copyInviteBtn").addEventListener("click",async()=>{
+  if(!currentGroup||!groupData)return;
+
+  const inviteText=
+    `Group ID: ${currentGroup}\nInvite Code: ${groupData.inviteCode}`;
+
+  try{
+    await navigator.clipboard.writeText(inviteText);
+    $("copyInviteBtn").textContent="Copied ✓";
+
+    setTimeout(()=>{
+      $("copyInviteBtn").textContent="Copy Invite";
+    },2000);
+  }catch(error){
+    message("timerMessage","Copy করা যায়নি। নিজে Group ID ও Invite Code কপি করো।");
+  }
+});
+
+/* LOGOUT */
+$("leaveBtn").addEventListener("click",async()=>{
+  try{
+    if(running)await finishStudy();
+
+    if(currentGroup&&currentUser){
+      await remove(ref(
+        db,`groups/${currentGroup}/presence/${currentUser.uid}`
+      ));
+    }
+
+    clearListeners();
+    await signOut(auth);
+
+  }catch(error){
+    alert(error.message);
+  }
+});
+
+/* NAVIGATION */
+document.querySelectorAll("[data-target]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    $(button.dataset.target).scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
+  });
+});
+
+/* DARK MODE */
+const savedTheme=localStorage.getItem("duTheme");
+
+if(savedTheme==="dark"){
+  document.body.classList.add("dark");
+  $("themeBtn").textContent="☀️";
+}
+
+$("themeBtn").addEventListener("click",()=>{
+  document.body.classList.toggle("dark");
+
+  const dark=document.body.classList.contains("dark");
+  localStorage.setItem("duTheme",dark?"dark":"light");
+  $("themeBtn").textContent=dark?"☀️":"🌙";
+});
+</script>
+</body>
+</html>
