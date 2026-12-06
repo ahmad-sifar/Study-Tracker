@@ -1094,6 +1094,9 @@ $("themeBtn").addEventListener("click",()=>{
   localStorage.setItem("duTheme",dark?"dark":"light");
   $("themeBtn").textContent=dark?"☀️":"🌙";
 });
+  window.addEventListener("error", event => {
+  alert("JavaScript Error: " + event.message);
+});
 </script>
 </body>
 </html>
