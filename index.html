@@ -629,15 +629,6 @@ async function openGroup(groupId){
     renderLive();
     renderLeaderboard();
   },error=>console.log(error)));
-    // GROUP CHAT REALTIME LISTENER
-  const chatRef=ref(db,`groups/${groupId}/messages`);
-
-  unsubscribe.push(onValue(chatRef,snapshot=>{
-    renderChat(snapshot.val()||{});
-  },error=>{
-    message("chatStatus",error.message);
-  }));
-}
 
 /* OPEN SELECTED GROUP */
 $("openSelectedGroupBtn").addEventListener("click",async()=>{
