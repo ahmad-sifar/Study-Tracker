@@ -2,81 +2,80 @@
 <html lang="bn">
 <head>
   <meta name="google-site-verification" content="WCxr2T4AbF87lrS5YjLzBNsw1Dfzpaa9uQH9Tl9lHks" />
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>Study Tracker | Smart Study Time Tracker</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Study Tracker | Smart Study Time Tracker</title>
 
-<meta name="description" content="DU Study Squad is a student study platform to track study time, join study groups, monitor progress, and stay motivated through collaborative learning.">
-<meta name="robots" content="index, follow">
+  <meta name="description" content="DU Study Squad is a student study platform to track study time, join study groups, monitor progress, and stay motivated through collaborative learning.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="DU Study Squad">
+  <meta name="author" content="Study Tracker">
 
-<meta name="author" content="DU Study Squad">
+  <link rel="canonical" href="https://study-tracker-gold-eta.vercel.app/">
+  <link rel="manifest" href="manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
 
-<meta name="author" content="Study Tracker">
+  <meta property="og:title" content="Study Tracker - Smart Study Time Tracker">
+  <meta property="og:description" content="Track your study time, stay motivated, and monitor your learning progress with Study Tracker.">
+  <meta property="og:url" content="https://study-tracker-gold-eta.vercel.app/">
+  <meta property="og:type" content="website">
 
-<link rel="canonical" href="https://study-tracker-gold-eta.vercel.app/">
-
-<meta property="og:title" content="Study Tracker - Smart Study Time Tracker">
-
-<meta property="og:description" content="Track your study time, stay motivated, and monitor your learning progress with Study Tracker.">
-
-<meta property="og:url" content="https://study-tracker-gold-eta.vercel.app/">
-
-<meta property="og:type" content="website">
-
-<style>
-:root{
-  font-family:system-ui,-apple-system,Segoe UI,sans-serif;
-  --bg:#f3f6fc;--card:#fff;--text:#172033;
-  --muted:#68778e;--border:#e5ebf5;
-  --soft:#edf3ff;--primary:#3568df;
-}
-body.dark{
-  --bg:#101827;--card:#182438;--text:#e8eef9;
-  --muted:#a4b1c5;--border:#2a3a52;
-  --soft:#223756;--primary:#4779e8;
-}
-*{box-sizing:border-box}
-body{margin:0;padding:15px 12px 35px;background:var(--bg);color:var(--text);min-height:100vh}
-.wrap{max-width:850px;margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;margin:12px 0 22px;gap:12px}
-h1{font-size:clamp(25px,5vw,34px);margin:0 0 6px}
-h2{font-size:19px;margin:0 0 14px}
-h3{font-size:16px;margin:0 0 8px}
-p{color:var(--muted);line-height:1.6}
-.card{background:var(--card);border:1px solid var(--border);border-radius:19px;padding:18px;margin:15px 0;box-shadow:0 7px 25px #243b6010}
-input,select,button{width:100%;padding:13px 14px;border-radius:12px;font:inherit;margin:7px 0}
-input,select{border:1px solid var(--border);background:var(--bg);color:var(--text);outline:none}
-input:focus,select:focus{border-color:var(--primary)}
-button{border:0;background:var(--primary);color:white;font-weight:700;cursor:pointer}
-button:disabled{opacity:.45;cursor:not-allowed}
-button.secondary{background:var(--soft);color:var(--primary)}
-button.danger{background:#fff0ef;color:#bd342c}
-.row{display:flex;gap:9px;align-items:center}
-.row>*{flex:1;min-width:0}
-.small{font-size:13px;color:var(--muted)}
-.hidden{display:none!important}
-.center{text-align:center}
-.timer{font-size:clamp(38px,10vw,58px);font-weight:800;text-align:center;letter-spacing:2px;margin:15px 0;font-variant-numeric:tabular-nums}
-.status{display:inline-block;background:#e1f7ed;color:#08784f;border-radius:30px;padding:6px 12px;font-size:12px;font-weight:700}
-.nav{display:flex;gap:8px;overflow-x:auto;padding:5px 0 10px;position:sticky;top:0;z-index:5;background:var(--bg)}
-.nav button{white-space:nowrap;width:auto;padding:10px 14px;margin:0}
-.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat{background:var(--soft);border-radius:14px;padding:15px}
-.stat strong{display:block;font-size:23px;margin-top:5px}
-.item{padding:12px 0;border-bottom:1px solid var(--border)}
-.item:last-child{border:0}
-.itemtop{display:flex;justify-content:space-between;gap:10px}
-.tag{font-size:11px;padding:4px 8px;border-radius:20px;background:var(--soft);color:var(--primary)}
-hr{border:0;border-top:1px solid var(--border);margin:15px 0}
-.code{font-size:17px;font-weight:800;letter-spacing:2px;word-break:break-all}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
-@media(max-width:480px){
-  .card{padding:15px}
-  .row{flex-wrap:wrap}
-  .row>*{flex:1 1 100%}
-}
-</style>
+  <style>
+  :root{
+    font-family:system-ui,-apple-system,Segoe UI,sans-serif;
+    --bg:#f3f6fc;--card:#fff;--text:#172033;
+    --muted:#68778e;--border:#e5ebf5;
+    --soft:#edf3ff;--primary:#3568df;
+  }
+  body.dark{
+    --bg:#101827;--card:#182438;--text:#e8eef9;
+    --muted:#a4b1c5;--border:#2a3a52;
+    --soft:#223756;--primary:#4779e8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:15px 12px 35px;background:var(--bg);color:var(--text);min-height:100vh}
+  .wrap{max-width:850px;margin:auto}
+  header{display:flex;justify-content:space-between;align-items:center;margin:12px 0 22px;gap:12px}
+  h1{font-size:clamp(25px,5vw,34px);margin:0 0 6px}
+  h2{font-size:19px;margin:0 0 14px}
+  h3{font-size:16px;margin:0 0 8px}
+  p{color:var(--muted);line-height:1.6}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:19px;padding:18px;margin:15px 0;box-shadow:0 7px 25px #243b6010}
+  input,select,button{width:100%;padding:13px 14px;border-radius:12px;font:inherit;margin:7px 0}
+  input,select{border:1px solid var(--border);background:var(--bg);color:var(--text);outline:none}
+  input:focus,select:focus{border-color:var(--primary)}
+  button{border:0;background:var(--primary);color:white;font-weight:700;cursor:pointer}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  button.secondary{background:var(--soft);color:var(--primary)}
+  button.danger{background:#fff0ef;color:#bd342c}
+  .row{display:flex;gap:9px;align-items:center}
+  .row>*{flex:1;min-width:0}
+  .small{font-size:13px;color:var(--muted)}
+  .hidden{display:none!important}
+  .center{text-align:center}
+  .timer{font-size:clamp(38px,10vw,58px);font-weight:800;text-align:center;letter-spacing:2px;margin:15px 0;font-variant-numeric:tabular-nums}
+  .status{display:inline-block;background:#e1f7ed;color:#08784f;border-radius:30px;padding:6px 12px;font-size:12px;font-weight:700}
+  .status.away{background:#fff4db;color:#996300}
+  .nav{display:flex;gap:8px;overflow-x:auto;padding:5px 0 10px;position:sticky;top:0;z-index:5;background:var(--bg)}
+  .nav button{white-space:nowrap;width:auto;padding:10px 14px;margin:0}
+  .statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .stat{background:var(--soft);border-radius:14px;padding:15px}
+  .stat strong{display:block;font-size:23px;margin-top:5px}
+  .item{padding:12px 0;border-bottom:1px solid var(--border)}
+  .item:last-child{border:0}
+  .itemtop{display:flex;justify-content:space-between;gap:10px}
+  .tag{font-size:11px;padding:4px 8px;border-radius:20px;background:var(--soft);color:var(--primary)}
+  hr{border:0;border-top:1px solid var(--border);margin:15px 0}
+  .code{font-size:17px;font-weight:800;letter-spacing:2px;word-break:break-all}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+  @media(max-width:480px){
+    .card{padding:15px}
+    .row{flex-wrap:wrap}
+    .row>*{flex:1 1 100%}
+  }
+  </style>
 </head>
 
 <body>
@@ -87,7 +86,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     <h1>📚Study Squad</h1>
     <div class="small">Study together. Grow together.</div>
   </div>
-  <button id="themeBtn" class="secondary" style="width:auto">🌙</button>
+  <div class="row" style="width:auto;flex:0 0 auto;flex-wrap:nowrap">
+    <button id="installBtn" class="secondary hidden" style="width:auto">📲 Install</button>
+    <button id="themeBtn" class="secondary" style="width:auto">🌙</button>
+  </div>
 </header>
 
 <!-- AUTH -->
@@ -142,9 +144,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     <button class="secondary" data-target="liveCard">🟢 Live</button>
     <button class="secondary" data-target="leaderCard">🏆 Leaderboard</button>
     <button class="secondary" data-target="historyCard">📖 History</button>
-  <button class="secondary" onclick="location.href='chat.html'">
-  💬 Group Chat
-  </button>
+    <button class="secondary" onclick="location.href='chat.html'">💬 Group Chat</button>
   </div>
 
   <div class="card">
@@ -160,7 +160,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
       <option value="">Switch Group</option>
     </select>
     <button id="manageGroupsBtn" class="secondary">
-  👥 Manage Groups / Create Group
+      👥 Manage Groups / Create Group
     </button>
 
     <hr>
@@ -172,6 +172,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
       <button id="leaveBtn" class="danger" style="width:auto">Logout</button>
     </div>
   </div>
+
   <!-- TIMER -->
   <div class="card center" id="timerCard">
     <h2>⏱ Study Timer</h2>
@@ -237,7 +238,7 @@ import {
 
 import {
   getDatabase,ref,set,get,update,push,
-  onValue,remove,onDisconnect
+  onValue,remove,onDisconnect,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
 /* FIREBASE CONFIG */
@@ -257,6 +258,9 @@ const auth = getAuth(app);
 const db = getDatabase(app);
 const $ = id => document.getElementById(id);
 
+const ACTIVE_SESSION_STORAGE_KEY = "duActiveStudySession";
+const AUTO_SAVE_INTERVAL_MS = 30000; // Periodic save every 30s
+
 let currentUser=null;
 let currentGroup=null;
 let groupData=null;
@@ -264,13 +268,21 @@ let userName="";
 let myGroupIds=[];
 
 let timerInterval=null;
+let autoSaveInterval=null;
+let notificationInterval=null;
 let startedAt=null;
+let activeSessionId=null;
 let running=false;
+let isFinishing=false;
 
-let presenceData={};
+let activeSessionsData={};
+let onlinePresenceData={};
 let sessionsData={};
 let membersData={};
 let unsubscribe=[];
+
+let swRegistration=null;
+let deferredInstallPrompt=null;
 
 function message(id,text){
   $(id).textContent=text;
@@ -282,7 +294,8 @@ function showSection(section){
   });
   $(section).classList.remove("hidden");
 }
-  /* MANAGE GROUPS BUTTON */
+
+/* MANAGE GROUPS BUTTON */
 $("manageGroupsBtn").addEventListener("click", async () => {
   try {
     await loadMyGroups();
@@ -333,14 +346,140 @@ function clearListeners(){
   unsubscribe=[];
 }
 
-function stopLocalTimer(){
+function clearIntervals(){
   clearInterval(timerInterval);
+  clearInterval(autoSaveInterval);
+  clearInterval(notificationInterval);
   timerInterval=null;
+  autoSaveInterval=null;
+  notificationInterval=null;
+}
+
+function stopLocalTimer(){
+  clearIntervals();
   running=false;
   startedAt=null;
+  activeSessionId=null;
   $("timerDisplay").textContent="00:00:00";
   $("startBtn").disabled=false;
   $("stopBtn").disabled=true;
+  $("subject").disabled=false;
+  $("chapter").disabled=false;
+  document.title="Study Tracker | Smart Study Time Tracker";
+  closeStudyNotification();
+}
+
+/* LOCAL STORAGE BACKUP HELPERS */
+function saveSessionToLocal(){
+  if(!running||!startedAt||!activeSessionId||!currentGroup||!currentUser)return;
+  const payload={
+    sessionId:activeSessionId,
+    groupId:currentGroup,
+    uid:currentUser.uid,
+    name:userName,
+    subject:$("subject").value,
+    chapter:$("chapter").value.trim(),
+    startedAt,
+    lastSavedAt:Date.now(),
+    status:"active"
+  };
+  try{
+    localStorage.setItem(ACTIVE_SESSION_STORAGE_KEY,JSON.stringify(payload));
+  }catch(e){
+    console.log("LocalStorage save error:",e);
+  }
+}
+
+function getSessionFromLocal(){
+  try{
+    const raw=localStorage.getItem(ACTIVE_SESSION_STORAGE_KEY);
+    return raw?JSON.parse(raw):null;
+  }catch(e){
+    return null;
+  }
+}
+
+function clearSessionFromLocal(){
+  try{
+    localStorage.removeItem(ACTIVE_SESSION_STORAGE_KEY);
+  }catch(e){}
+}
+
+/* PWA & NOTIFICATION HELPERS */
+async function registerServiceWorker(){
+  if(!("serviceWorker" in navigator))return;
+  try{
+    swRegistration=await navigator.serviceWorker.register("sw.js");
+  }catch(e){
+    console.log("SW registration skipped:",e);
+  }
+}
+registerServiceWorker();
+
+window.addEventListener("beforeinstallprompt",(e)=>{
+  e.preventDefault();
+  deferredInstallPrompt=e;
+  $("installBtn").classList.remove("hidden");
+});
+
+$("installBtn").addEventListener("click",async()=>{
+  if(!deferredInstallPrompt)return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt=null;
+  $("installBtn").classList.add("hidden");
+});
+
+async function ensureNotificationPermission(){
+  if(!("Notification" in window))return false;
+  if(Notification.permission==="granted")return true;
+  if(Notification.permission==="default"){
+    try{
+      const perm=await Notification.requestPermission();
+      return perm==="granted";
+    }catch(e){
+      return false;
+    }
+  }
+  return false;
+}
+
+async function showOrUpdateStudyNotification(){
+  if(!running||!startedAt)return;
+  if(!("Notification" in window)||Notification.permission!=="granted")return;
+
+  const elapsed=formatTime((Date.now()-startedAt)/1000);
+  const subject=$("subject").value||"Study";
+  const chapter=$("chapter").value.trim();
+  const title=`📚 Studying: ${subject} (${elapsed})`;
+  const body=chapter
+    ? `Topic: ${chapter} • Tap to return to timer`
+    : `Timer running in background • Tap to return`;
+
+  try{
+    const reg=swRegistration||await navigator.serviceWorker?.getRegistration();
+    if(reg&&reg.showNotification){
+      await reg.showNotification(title,{
+        body,
+        tag:"study-squad-active-timer",
+        renotify:false,
+        silent:true,
+        requireInteraction:false
+      });
+    }
+  }catch(e){
+    console.log("Notification update skipped:",e);
+  }
+}
+
+async function closeStudyNotification(){
+  try{
+    const reg=swRegistration||await navigator.serviceWorker?.getRegistration();
+    if(reg&&reg.getNotifications){
+      const list=await reg.getNotifications({tag:"study-squad-active-timer"});
+      list.forEach(n=>n.close());
+    }
+  }catch(e){}
 }
 
 /* REGISTER */
@@ -478,7 +617,6 @@ $("createGroupBtn").addEventListener("click",async()=>{
     const inviteCode=randomCode(10);
     const now=Date.now();
 
-    // Create group information
     await set(ref(db,`groups/${groupId}/meta`),{
       name,
       ownerUid:currentUser.uid,
@@ -486,10 +624,8 @@ $("createGroupBtn").addEventListener("click",async()=>{
       createdAt:now
     });
 
-    // Create invite code mapping
     await set(ref(db,`inviteCodes/${inviteCode}`),groupId);
 
-    // Add owner as member
     await set(ref(db,`groups/${groupId}/members/${currentUser.uid}`),{
       uid:currentUser.uid,
       name:userName,
@@ -498,7 +634,6 @@ $("createGroupBtn").addEventListener("click",async()=>{
       joinedAt:now
     });
 
-    // Add group to user's group list
     await set(ref(db,`userGroups/${currentUser.uid}/${groupId}`),{
       name,
       joinedAt:now
@@ -532,7 +667,6 @@ $("joinGroupBtn").addEventListener("click",async()=>{
   try{
     $("joinGroupBtn").disabled=true;
 
-    // Validate invite code
     const codeSnap=await get(ref(db,`inviteCodes/${inviteCode}`));
 
     if(!codeSnap.exists()||codeSnap.val()!==groupId){
@@ -552,7 +686,6 @@ $("joinGroupBtn").addEventListener("click",async()=>{
       });
     }
 
-    // Add group to user's list
     await set(ref(db,`userGroups/${currentUser.uid}/${groupId}`),{
       name:groupId,
       joinedAt:Date.now()
@@ -573,9 +706,99 @@ $("joinGroupBtn").addEventListener("click",async()=>{
   }
 });
 
+/* SETUP ONLINE PRESENCE (SEPARATE FROM STUDY SESSION) */
+function setupOnlinePresence(groupId){
+  if(!currentUser)return;
+  const connectedRef=ref(db,".info/connected");
+  const onlineRef=ref(db,`groups/${groupId}/onlinePresence/${currentUser.uid}`);
+
+  const unsub=onValue(connectedRef,async snap=>{
+    if(snap.val()===true){
+      try{
+        await onDisconnect(onlineRef).set({
+          uid:currentUser.uid,
+          name:userName,
+          online:false,
+          lastSeen:serverTimestamp()
+        });
+        await set(onlineRef,{
+          uid:currentUser.uid,
+          name:userName,
+          online:true,
+          lastSeen:serverTimestamp()
+        });
+      }catch(e){
+        console.log("Online presence error:",e);
+      }
+    }
+  });
+  unsubscribe.push(unsub);
+}
+
+/* RECOVER ACTIVE STUDY SESSION */
+async function recoverActiveSession(groupId){
+  if(!currentUser)return;
+
+  let recovered=null;
+
+  try{
+    const activeSnap=await get(
+      ref(db,`groups/${groupId}/activeSessions/${currentUser.uid}`)
+    );
+    if(activeSnap.exists()&&activeSnap.val().status==="active"){
+      recovered=activeSnap.val();
+    }
+  }catch(e){
+    console.log("Active session fetch error:",e);
+  }
+
+  // Fallback to localStorage if Firebase didn't have it (e.g. offline start)
+  const localBackup=getSessionFromLocal();
+  if(
+    !recovered&&
+    localBackup&&
+    localBackup.groupId===groupId&&
+    localBackup.uid===currentUser.uid&&
+    localBackup.status==="active"&&
+    localBackup.startedAt
+  ){
+    recovered=localBackup;
+    try{
+      await set(
+        ref(db,`groups/${groupId}/activeSessions/${currentUser.uid}`),
+        recovered
+      );
+    }catch(e){}
+  }
+
+  if(!recovered||!recovered.startedAt)return;
+
+  startedAt=Number(recovered.startedAt);
+  activeSessionId=recovered.sessionId||push(ref(db,`groups/${groupId}/sessions`)).key;
+  running=true;
+
+  if(recovered.subject)$("subject").value=recovered.subject;
+  if(recovered.chapter)$("chapter").value=recovered.chapter;
+
+  $("startBtn").disabled=true;
+  $("stopBtn").disabled=false;
+  $("subject").disabled=true;
+  $("chapter").disabled=true;
+
+  saveSessionToLocal();
+  startRunningIntervals();
+  updateTimerDisplay();
+  showOrUpdateStudyNotification();
+
+  message("timerMessage","আগের চলমান Study Session রিকভার করা হয়েছে! 📚");
+}
+
 /* OPEN GROUP */
 async function openGroup(groupId){
-  if(running)await finishStudy();
+  // Only finish if switching away from a DIFFERENT active group
+  if(running&&currentGroup&&currentGroup!==groupId){
+    await finishStudy();
+  }
 
   clearListeners();
   stopLocalTimer();
@@ -598,7 +821,6 @@ async function openGroup(groupId){
   groupData=metaSnap.val();
   userName=memberSnap.val().name||userName;
 
-  // Add old joined groups to the new group index
   await set(ref(db,`userGroups/${currentUser.uid}/${groupId}`),{
     name:groupData.name||groupId,
     joinedAt:memberSnap.val().joinedAt||Date.now()
@@ -610,7 +832,6 @@ async function openGroup(groupId){
 
   localStorage.setItem("duStudyGroup",groupId);
 
-  // Old group invite code migration
   if(groupData.ownerUid===currentUser.uid&&groupData.inviteCode){
     const oldCodeRef=ref(db,`inviteCodes/${groupData.inviteCode}`);
     const oldCodeSnap=await get(oldCodeRef);
@@ -627,9 +848,17 @@ async function openGroup(groupId){
   await renderGroupSelectors();
   showSection("appSection");
 
-  const presenceRef=ref(db,`groups/${groupId}/presence`);
-  unsubscribe.push(onValue(presenceRef,snapshot=>{
-    presenceData=snapshot.val()||{};
+  setupOnlinePresence(groupId);
+
+  const activeSessionsRef=ref(db,`groups/${groupId}/activeSessions`);
+  unsubscribe.push(onValue(activeSessionsRef,snapshot=>{
+    activeSessionsData=snapshot.val()||{};
+    renderLive();
+  },error=>console.log(error)));
+
+  const onlinePresenceRef=ref(db,`groups/${groupId}/onlinePresence`);
+  unsubscribe.push(onValue(onlinePresenceRef,snapshot=>{
+    onlinePresenceData=snapshot.val()||{};
     renderLive();
   },error=>console.log(error)));
 
@@ -647,7 +876,10 @@ async function openGroup(groupId){
     renderLive();
     renderLeaderboard();
   },error=>console.log(error)));
-  }
+
+  // Recover any active study session without duplicating
+  await recoverActiveSession(groupId);
+}
 
 /* OPEN SELECTED GROUP */
 $("openSelectedGroupBtn").addEventListener("click",async()=>{
@@ -673,6 +905,59 @@ $("groupSwitcher").addEventListener("change",async()=>{
   }
 });
 
+/* PERIODIC AUTO SAVE (IDEMPOTENT BY sessionId) */
+async function autoSaveActiveSession(){
+  if(!running||!startedAt||!activeSessionId||!currentGroup||!currentUser||isFinishing)return;
+
+  const now=Date.now();
+  const duration=Math.floor((now-startedAt)/1000);
+  const subject=$("subject").value;
+  const chapter=$("chapter").value.trim();
+
+  saveSessionToLocal();
+
+  try{
+    await update(
+      ref(db,`groups/${currentGroup}/activeSessions/${currentUser.uid}`),
+      {
+        sessionId:activeSessionId,
+        uid:currentUser.uid,
+        name:userName,
+        subject,
+        chapter,
+        startedAt,
+        lastSavedAt:now,
+        status:"active"
+      }
+    );
+
+    if(duration>0){
+      await update(
+        ref(db,`groups/${currentGroup}/sessions/${activeSessionId}`),
+        {
+          uid:currentUser.uid,
+          name:userName,
+          subject,
+          chapter,
+          startedAt,
+          endedAt:now,
+          duration,
+          status:"active"
+        }
+      );
+    }
+  }catch(e){
+    console.log("Auto-save skipped (offline/background):",e);
+  }
+}
+
+function startRunningIntervals(){
+  clearIntervals();
+  timerInterval=setInterval(updateTimerDisplay,1000);
+  autoSaveInterval=setInterval(autoSaveActiveSession,AUTO_SAVE_INTERVAL_MS);
+  notificationInterval=setInterval(showOrUpdateStudyNotification,60000);
+}
+
 /* START TIMER */
 $("startBtn").addEventListener("click",async()=>{
   if(!currentGroup||!currentUser)return;
@@ -690,87 +975,141 @@ $("startBtn").addEventListener("click",async()=>{
   try{
     $("startBtn").disabled=true;
     startedAt=Date.now();
+    activeSessionId=push(ref(db,`groups/${currentGroup}/sessions`)).key;
 
-    const presenceRef=ref(
-      db,`groups/${currentGroup}/presence/${currentUser.uid}`
-    );
-
-    await onDisconnect(presenceRef).remove();
-
-    await set(presenceRef,{
+    const activePayload={
+      sessionId:activeSessionId,
       uid:currentUser.uid,
       name:userName,
       subject,
       chapter,
-      startedAt
-    });
+      startedAt,
+      lastSavedAt:startedAt,
+      status:"active"
+    };
+
+    // Save to activeSessions WITHOUT onDisconnect().remove()
+    await set(
+      ref(db,`groups/${currentGroup}/activeSessions/${currentUser.uid}`),
+      activePayload
+    );
 
     running=true;
     $("stopBtn").disabled=false;
+    $("subject").disabled=true;
+    $("chapter").disabled=true;
+
+    saveSessionToLocal();
+    startRunningIntervals();
+    updateTimerDisplay();
+
     message("timerMessage","তোমার Study Session চলছে! 📚");
 
-    timerInterval=setInterval(updateTimerDisplay,1000);
-    updateTimerDisplay();
+    // Request notification permission on user gesture & show notification
+    await ensureNotificationPermission();
+    await showOrUpdateStudyNotification();
 
   }catch(error){
     $("startBtn").disabled=false;
+    startedAt=null;
+    activeSessionId=null;
     message("timerMessage","Timer চালু হয়নি: "+error.message);
   }
 });
 
 function updateTimerDisplay(){
   if(!startedAt)return;
-  $("timerDisplay").textContent=formatTime((Date.now()-startedAt)/1000);
+  const elapsedSeconds=Math.floor((Date.now()-startedAt)/1000);
+  const formatted=formatTime(elapsedSeconds);
+  $("timerDisplay").textContent=formatted;
+  document.title=`⏱ ${formatted} • ${$("subject").value||"Study"}`;
 }
 
 /* FINISH TIMER */
 $("stopBtn").addEventListener("click",finishStudy);
 
 async function finishStudy(){
-  if(!running||!startedAt||!currentGroup||!currentUser)return;
+  if(!running||!startedAt||!currentGroup||!currentUser||isFinishing)return;
 
+  isFinishing=true;
   const endedAt=Date.now();
   const duration=Math.floor((endedAt-startedAt)/1000);
+  const finalSessionId=activeSessionId||push(ref(db,`groups/${currentGroup}/sessions`)).key;
+  const subject=$("subject").value;
+  const chapter=$("chapter").value.trim();
 
-  clearInterval(timerInterval);
-  timerInterval=null;
+  clearIntervals();
   running=false;
 
   $("stopBtn").disabled=true;
   $("startBtn").disabled=false;
+  $("subject").disabled=false;
+  $("chapter").disabled=false;
 
   try{
     await remove(ref(
-      db,`groups/${currentGroup}/presence/${currentUser.uid}`
+      db,`groups/${currentGroup}/activeSessions/${currentUser.uid}`
     ));
 
     if(duration>0){
-      const sessionRef=push(ref(db,`groups/${currentGroup}/sessions`));
-
-      await set(sessionRef,{
+      await set(ref(db,`groups/${currentGroup}/sessions/${finalSessionId}`),{
         uid:currentUser.uid,
         name:userName,
-        subject:$("subject").value,
-        chapter:$("chapter").value.trim(),
+        subject,
+        chapter,
         startedAt,
         endedAt,
-        duration
+        duration,
+        status:"completed"
       });
+    }else{
+      await remove(ref(db,`groups/${currentGroup}/sessions/${finalSessionId}`));
     }
 
+    clearSessionFromLocal();
+    await closeStudyNotification();
     message("timerMessage","Session সংরক্ষণ হয়েছে! 🎉");
 
   }catch(error){
     message("timerMessage","Session সংরক্ষণে সমস্যা: "+error.message);
+  }finally{
+    startedAt=null;
+    activeSessionId=null;
+    isFinishing=false;
+    $("timerDisplay").textContent="00:00:00";
+    document.title="Study Tracker | Smart Study Time Tracker";
   }
-
-  startedAt=null;
-  $("timerDisplay").textContent="00:00:00";
 }
+
+/* PAGE LIFECYCLE AUTO-SAVE (NEVER STOPS SESSION) */
+document.addEventListener("visibilitychange",()=>{
+  if(!running)return;
+  if(document.visibilityState==="hidden"){
+    saveSessionToLocal();
+    autoSaveActiveSession();
+    showOrUpdateStudyNotification();
+  }else if(document.visibilityState==="visible"){
+    updateTimerDisplay();
+    renderLive();
+  }
+});
+
+window.addEventListener("pagehide",()=>{
+  if(!running)return;
+  saveSessionToLocal();
+  autoSaveActiveSession();
+});
+
+window.addEventListener("beforeunload",()=>{
+  if(!running)return;
+  saveSessionToLocal();
+  autoSaveActiveSession();
+});
 
 /* LIVE STUDY */
 function renderLive(){
-  const entries=Object.values(presenceData);
+  const entries=Object.values(activeSessionsData)
+    .filter(item=>item&&item.status==="active"&&item.startedAt);
 
   if(!entries.length){
     $("liveList").innerHTML='<p class="small">এখন কেউ পড়াশোনা করছে না।</p>';
@@ -779,12 +1118,17 @@ function renderLive(){
 
   $("liveList").innerHTML=entries.map(item=>{
     const elapsed=Math.floor((Date.now()-item.startedAt)/1000);
+    const presence=onlinePresenceData[item.uid];
+    const isOnline=presence&&presence.online===true;
+    const statusBadge=isOnline
+      ? '<span class="status">● Studying (Online)</span>'
+      : '<span class="status away">● Studying (Background)</span>';
 
     return `
       <div class="item">
         <div class="itemtop">
           <strong>${escapeHTML(item.name)}</strong>
-          <span class="status">● Studying</span>
+          ${statusBadge}
         </div>
         <div class="small">
           ${escapeHTML(item.subject||"")}
@@ -861,12 +1205,15 @@ function renderHistory(){
 
   $("historyList").innerHTML=sessions.map(session=>{
     const date=new Date(session.endedAt||Date.now());
+    const statusTag=session.status==="active"
+      ? `${formatDuration(session.duration)} • Active`
+      : formatDuration(session.duration);
 
     return `
       <div class="item">
         <div class="itemtop">
           <strong>${escapeHTML(session.name||"Member")}</strong>
-          <span class="tag">${formatDuration(session.duration)}</span>
+          <span class="tag">${statusTag}</span>
         </div>
         <div>
           ${escapeHTML(session.subject||"")}
@@ -896,7 +1243,7 @@ function renderStats(){
 
 /* REFRESH LIVE TIMER */
 setInterval(()=>{
-  if(Object.keys(presenceData).length)renderLive();
+  if(Object.keys(activeSessionsData).length)renderLive();
 },1000);
 
 /* COPY INVITE */
@@ -924,9 +1271,14 @@ $("leaveBtn").addEventListener("click",async()=>{
     if(running)await finishStudy();
 
     if(currentGroup&&currentUser){
-      await remove(ref(
-        db,`groups/${currentGroup}/presence/${currentUser.uid}`
-      ));
+      await set(ref(
+        db,`groups/${currentGroup}/onlinePresence/${currentUser.uid}`
+      ),{
+        uid:currentUser.uid,
+        name:userName,
+        online:false,
+        lastSeen:serverTimestamp()
+      });
     }
 
     clearListeners();
@@ -962,7 +1314,8 @@ $("themeBtn").addEventListener("click",()=>{
   localStorage.setItem("duTheme",dark?"dark":"light");
   $("themeBtn").textContent=dark?"☀️":"🌙";
 });
-  window.addEventListener("error", event => {
+
+window.addEventListener("error", event => {
   alert("JavaScript Error: " + event.message);
 });
 </script>
