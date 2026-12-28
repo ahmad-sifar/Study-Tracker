@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="bn" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>দৈনিক আত্মসমালোচনা ও চেকলিস্ট</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Bengali"', '"Inter"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#090e14',
+            surface: '#111822',
+            surfaceHover: '#16202e',
+            borderSubtle: '#1e2c3d',
+            emeraldGlow: '#10b981',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    html, body {
+      background-color: #090e14;
+      color: #e6edf3;
+      font-family: "Noto Sans Bengali", "Inter", system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    body {
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(16, 185, 129, 0.14), transparent 70%),
+        radial-gradient(ellipse 60% 40% at 90% 100%, rgba(56, 189, 248, 0.06), transparent 65%);
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(19, 28, 39, 0.92) 0%, rgba(14, 21, 30, 0.96) 100%);
+      border: 1px solid #1e2c3d;
+      box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+    }
+    .check-row {
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+    .check-row:active {
+      transform: scale(0.992);
+    }
+    .check-row.checked {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+    .check-box {
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .check-row.checked .check-box {
+      background-color: #10b981;
+      border-color: #10b981;
+      transform: scale(1.05);
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
+    }
+    .check-icon {
+      opacity: 0;
+      transform: scale(0.6);
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    .check-row.checked .check-icon {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .dark-input {
+      background-color: #0b1118;
+      border: 1px solid #243447;
+      color: #f0f6fc;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .dark-input:focus {
+      outline: none;
+      border-color: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+    }
+    .dark-input::placeholder {
+      color: #64748b;
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.8);
+      cursor: pointer;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      animation: fadeSlideUp 0.28s ease-out forwards;
+    }
+    .toast-enter {
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+  <div class="mx-auto w-full max-w-2xl px-4 py-6 sm:py-8 pb-20">
+    <!-- Header -->
+    <header class="mb-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-3">
+          <div class="h-11 w-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+              <path d="M19 3v4"/>
+              <path d="M21 5h-4"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-100 leading-tight">দৈনিক আত্মসমালোচনা</h1>
+            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">প্রতিদিনের ইবাদত, সময় ও অভ্যাসের হিসাব</p>
+          </div>
+        </div>
+        <button type="button" onclick="location.href = 'index.html'" class="px-3.5 py-2 rounded-xl bg-[#0e151e] border border-[#1e2c3d] text-sm font-medium text-slate-300 hover:text-white hover:border-emerald-500/40 transition-colors">
+          ← Study Squad
+        </button>
+        <!-- Tabs -->
+        <nav class="flex items-center rounded-xl bg-[#0e151e] border border-[#1e2c3d] p-1" aria-label="ভিউ নির্বাচন">
+          <button id="tab-today" type="button" class="px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+            চেকলিস্ট
+          </button>
+          <button id="tab-history" type="button" class="px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors text-slate-400 hover:text-slate-200 border border-transparent">
+            ইতিহাস (<span id="history-count">০</span>)
+          </button>
+        </nav>
+      </div>
+
+      <!-- Date & Live Progress Strip -->
+      <div class="glass-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <button id="btn-prev-day" type="button" aria-label="আগের দিন" class="h-10 w-10 rounded-xl bg-[#0b1118] border border-[#243447] text-slate-300 hover:text-white hover:border-emerald-500/40 flex items-center justify-center transition-colors shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <div class="flex-1 min-w-0">
+            <label for="entry-date" class="sr-only">তারিখ</label>
+            <input id="entry-date" type="date" class="dark-input w-full rounded-xl px-3 py-2 text-sm font-medium text-slate-100" />
+            <div id="date-label" class="text-xs text-slate-400 mt-1 px-1 truncate">আজকের হিসাব</div>
+          </div>
+          <button id="btn-next-day" type="button" aria-label="পরের দিন" class="h-10 w-10 rounded-xl bg-[#0b1118] border border-[#243447] text-slate-300 hover:text-white hover:border-emerald-500/40 flex items-center justify-center transition-colors shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3 sm:min-w-[195px]">
+          <div class="flex-1">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="text-slate-400">টিক সম্পন্ন</span>
+              <span id="live-check-count" class="font-semibold text-emerald-400">০ / ১০</span>
+            </div>
+            <div class="h-2.5 w-full rounded-full bg-[#0b1118] border border-[#1e2c3d] overflow-hidden">
+              <div id="live-progress-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Checklist View -->
+    <main id="view-today">
+      <form id="muhasabah-form" class="space-y-5" novalidate>
+        <!-- Section 1: Ibadah -->
+        <section class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between gap-2 mb-3.5">
+            <div class="flex items-center gap-2.5">
+              <span class="h-8 w-8 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-400">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2L9 7H5l3 4-1 5 5-3 5 3-1-5 3-4h-4l-3-5z"/>
+                </svg>
+              </span>
+              <h2 class="text-base sm:text-lg font-semibold text-slate-100">১. ইবাদত</h2>
+            </div>
+            <span id="ibadah-badge" class="text-xs font-medium px-2.5 py-1 rounded-full bg-[#0b1118] border border-[#243447] text-slate-300">০ / ৭</span>
+          </div>
+          <div id="ibadah-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </section>
+
+        <!-- Section 2: Study & Time -->
+        <section class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center gap-2.5 mb-3.5">
+            <span class="h-8 w-8 rounded-xl bg-sky-500/15 border border-sky-500/25 flex items-center justify-center text-sky-400">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </span>
+            <h2 class="text-base sm:text-lg font-semibold text-slate-100">২. পড়াশোনা ও সময়</h2>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="study-hours" class="block text-sm font-medium text-slate-200 mb-1.5">
+                আজকে মোট পড়াশোনা কত ঘণ্টা?
+              </label>
+              <div class="relative">
+                <input id="study-hours" type="text" inputmode="decimal" placeholder="যেমন: ৩.৫ বা 4" class="dark-input w-full rounded-xl px-3.5 py-3 pr-14 text-sm sm:text-base" />
+                <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 pointer-events-none">ঘণ্টা</span>
+              </div>
+              <p id="study-hint" class="text-xs text-slate-500 mt-1.5 min-h-[1rem]">বাংলা বা ইংরেজি সংখ্যা লিখতে পারবেন</p>
+            </div>
+            <div>
+              <label for="phone-hours" class="block text-sm font-medium text-slate-200 mb-1.5">
+                মোবাইলে সময় অপচয় কত ঘণ্টা?
+              </label>
+              <div class="relative">
+                <input id="phone-hours" type="text" inputmode="decimal" placeholder="যেমন: ১.৫ বা 2" class="dark-input w-full rounded-xl px-3.5 py-3 pr-14 text-sm sm:text-base" />
+                <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 pointer-events-none">ঘণ্টা</span>
+              </div>
+              <p id="phone-hint" class="text-xs text-slate-500 mt-1.5 min-h-[1rem]">যত কম হবে তত ভালো</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Habits & Behavior -->
+        <section class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between gap-2 mb-3.5">
+            <div class="flex items-center gap-2.5">
+              <span class="h-8 w-8 rounded-xl bg-amber-500/15 border border-amber-500/25 flex items-center justify-center text-amber-400">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+              </span>
+              <h2 class="text-base sm:text-lg font-semibold text-slate-100">৩. অভ্যাস ও আচরণ</h2>
+            </div>
+            <span id="habit-badge" class="text-xs font-medium px-2.5 py-1 rounded-full bg-[#0b1118] border border-[#243447] text-slate-300">০ / ২</span>
+          </div>
+          <div id="habit-list" class="space-y-2.5"></div>
+        </section>
+
+        <!-- Section 4: Extra -->
+        <section class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center gap-2.5 mb-3.5">
+            <span class="h-8 w-8 rounded-xl bg-teal-500/15 border border-teal-500/25 flex items-center justify-center text-teal-400">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+              </svg>
+            </span>
+            <h2 class="text-base sm:text-lg font-semibold text-slate-100">৪. অতিরিক্ত</h2>
+          </div>
+          <div class="space-y-4">
+            <div id="extra-check-list"></div>
+            <div>
+              <label for="big-achievement" class="block text-sm font-medium text-slate-200 mb-1.5">
+                আজকের সবচেয়ে বড় অর্জন বা ভালো কাজ কী ছিল?
+              </label>
+              <textarea id="big-achievement" rows="3" placeholder="সংক্ষেপে লিখুন—যেমন: কারো উপকার করেছি, একটি কঠিন অধ্যায় শেষ করেছি, বা নিজেকে রাগ থেকে সামলে নিয়েছি..." class="dark-input w-full rounded-xl px-3.5 py-3 text-sm sm:text-base resize-y leading-relaxed"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-3 pt-1">
+          <button id="btn-submit" type="submit" class="flex-1 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 active:scale-[0.99] text-slate-950 font-bold text-base py-3.5 px-6 shadow-lg shadow-emerald-950/50 transition-all flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            Submit ও বিশ্লেষণ দেখুন
+          </button>
+          <button id="btn-reset" type="button" class="sm:w-auto rounded-2xl bg-[#111822] hover:bg-[#192434] border border-[#243447] text-slate-300 font-medium text-sm py-3.5 px-5 transition-colors">
+            রিসেট
+          </button>
+        </div>
+
+        <!-- Inline Reset Confirmation -->
+        <div id="reset-confirm" class="hidden glass-card rounded-2xl p-4 border-amber-500/40 bg-amber-950/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p class="text-sm text-amber-200">এই তারিখের ফর্মের সব তথ্য মুছে ফেলতে চান?</p>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="btn-reset-yes" type="button" class="px-3.5 py-1.5 rounded-lg bg-rose-500/90 hover:bg-rose-500 text-white text-sm font-medium transition-colors">হ্যাঁ, মুছুন</button>
+            <button id="btn-reset-no" type="button" class="px-3.5 py-1.5 rounded-lg bg-[#192434] hover:bg-[#223044] text-slate-200 text-sm transition-colors">বাতিল</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Analysis Report -->
+      <section id="analysis-section" class="hidden mt-6 space-y-4 animate-in" aria-live="polite">
+        <div class="glass-card rounded-2xl p-5 sm:p-6 border-emerald-500/35 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-44 h-44 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="relative flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#1e2c3d]">
+            <div>
+              <div class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-full mb-2">
+                <span>সংক্ষিপ্ত বিশ্লেষণ</span>
+                <span id="analysis-date-tag"></span>
+              </div>
+              <h3 id="analysis-verdict" class="text-lg sm:text-xl font-bold text-slate-100">আজকের হিসাব সংরক্ষিত হয়েছে</h3>
+              <p id="analysis-subtitle" class="text-sm text-slate-400 mt-1"></p>
+            </div>
+            <div class="flex items-center gap-3 self-start sm:self-center bg-[#0b1118] border border-[#1e2c3d] rounded-2xl px-4 py-3 shrink-0">
+              <div class="text-center">
+                <div id="analysis-score" class="text-3xl font-bold text-emerald-400 leading-none">০</div>
+                <div class="text-[11px] text-slate-400 mt-1">১০০ এর মধ্যে</div>
+              </div>
+            </div>
+          </div>
+          <!-- Metric Pills -->
+          <div id="analysis-metrics" class="relative grid grid-cols-2 sm:grid-cols-4 gap-2.5 my-4"></div>
+          <!-- Strengths & Gaps -->
+          <div class="relative grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-4">
+            <div class="rounded-xl bg-emerald-950/25 border border-emerald-500/25 p-4">
+              <div class="flex items-center gap-2 text-emerald-300 font-semibold text-sm mb-2.5">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                <span>যে কাজগুলো ভালো হয়েছে</span>
+              </div>
+              <ul id="strengths-list" class="space-y-1.5 text-sm text-slate-200"></ul>
+            </div>
+            <div class="rounded-xl bg-rose-950/20 border border-rose-500/25 p-4">
+              <div class="flex items-center gap-2 text-rose-300 font-semibold text-sm mb-2.5">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <span>যেখানে ঘাটতি আছে</span>
+              </div>
+              <ul id="gaps-list" class="space-y-1.5 text-sm text-slate-200"></ul>
+            </div>
+          </div>
+          <!-- Achievement Highlight -->
+          <div id="achievement-box" class="hidden relative mt-3.5 rounded-xl bg-amber-500/10 border border-amber-500/25 p-3.5">
+            <div class="text-xs font-semibold text-amber-300 mb-1">আজকের সেরা অর্জন</div>
+            <p id="achievement-text" class="text-sm text-slate-100 leading-relaxed whitespace-pre-wrap"></p>
+          </div>
+          <!-- Day-over-Day Comparison -->
+          <div class="relative mt-4 rounded-xl bg-[#0b1118] border border-[#1e2c3d] p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2 text-sky-300 font-semibold text-sm">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                <span id="compare-title">আগের দিনের তুলনায় পরিবর্তন</span>
+              </div>
+              <span id="compare-date-label" class="text-xs text-slate-400"></span>
+            </div>
+            <div id="compare-body"></div>
+          </div>
+          <!-- Analysis Footer Actions -->
+          <div class="relative flex flex-wrap items-center justify-between gap-2.5 mt-4 pt-4 border-t border-[#1e2c3d]">
+            <button id="btn-copy-summary" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#16202e] hover:bg-[#1e2c3f] border border-[#2a3b52] text-sm font-medium text-slate-200 transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 0.9 2 2"/></svg>
+              সারসংক্ষেপ কপি করুন
+            </button>
+            <span class="text-xs text-slate-500">তথ্য আপনার এই ব্রাউজারে সংরক্ষিত থাকে</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- History View -->
+    <section id="view-history" class="hidden space-y-4">
+      <div class="glass-card rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg font-semibold text-slate-100">সংরক্ষিত দিনের ইতিহাস</h2>
+            <p class="text-xs text-slate-400 mt-0.5">যে কোনো দিনে ক্লিক করে দেখতে বা সম্পাদনা করতে পারবেন</p>
+          </div>
+          <button id="btn-log-yesterday" type="button" class="px-3.5 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-300 text-xs sm:text-sm font-medium transition-colors">
+            গতকালের হিসাব লিখুন
+          </button>
+        </div>
+        <div id="history-list" class="space-y-3"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[#16202e] border border-emerald-500/40 text-emerald-200 text-sm font-medium shadow-xl toast-enter whitespace-nowrap"></div>
+
+  <script>
+    const STORAGE_KEY = 'muhasabah_daily_records_v1';
+
+    const IBADAH_ITEMS = [
+      { id: 'fajr', label: 'ফজর' },
+      { id: 'dhuhr', label: 'যোহর' },
+      { id: 'asr', label: 'আসর' },
+      { id: 'maghrib', label: 'মাগরিব' },
+      { id: 'isha', label: 'এশা' },
+      { id: 'tahajjud', label: 'তাহাজ্জুদ' },
+      { id: 'quran', label: '২০ মিনিট কুরআন তিলাওয়াত' }
+    ];
+
+    const HABIT_ITEMS = [
+      { id: 'noJunkFood', label: 'বাইরের বা অস্বাস্থ্যকর খাবার এভয়েড করেছি' },
+      { id: 'goodBehavior', label: 'আজ কারো সাথে খারাপ ব্যবহার করিনি (নিজেকে নিয়ন্ত্রণ করেছি)' }
+    ];
+
+    const EXTRA_CHECK_ITEMS = [
+      { id: 'water', label: 'পর্যাপ্ত পানি পান করেছি' }
+    ];
+
+    const ALL_CHECK_IDS = [
+      ...IBADAH_ITEMS.map(i => i.id),
+      ...HABIT_ITEMS.map(i => i.id),
+      ...EXTRA_CHECK_ITEMS.map(i => i.id)
+    ];
+
+    const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+    const BN_MONTHS = [
+      'জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন',
+      'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'
+    ];
+
+    let records = {};
+    let currentDate = getLocalTodayStr();
+    let toastTimer = null;
+
+    function toBanglaDigits(value) {
+      return String(value).replace(/\d/g, d => BN_DIGITS[Number(d)]);
+    }
+
+    function toEnglishDigits(str) {
+      return String(str || '').replace(/[০-৯]/g, d => String(BN_DIGITS.indexOf(d)));
+    }
+
+    function parseHours(raw) {
+      const cleaned = toEnglishDigits(raw).trim();
+      if (!cleaned) return 0;
+      const match = cleaned.match(/\d+(\.\d+)?/);
+      if (!match) return 0;
+      const num = parseFloat(match[0]);
+      if (!Number.isFinite(num) || num < 0) return 0;
+      return Math.min(24, Math.round(num * 100) / 100);
+    }
+
+    function formatHoursBn(num) {
+      const rounded = Math.round(num * 10) / 10;
+      return toBanglaDigits(Number.isInteger(rounded) ? rounded : rounded.toFixed(1));
+    }
+
+    function getLocalTodayStr() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function shiftDateStr(dateStr, deltaDays) {
+      const parts = dateStr.split('-').map(Number);
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      d.setDate(d.getDate() + deltaDays);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatDateBn(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      return `${toBanglaDigits(d)} ${BN_MONTHS[m - 1]} ${toBanglaDigits(y)}`;
+    }
+
+    function getRelativeDateNote(dateStr) {
+      const today = getLocalTodayStr();
+      const yesterday = shiftDateStr(today, -1);
+      if (dateStr === today) return 'আজকের হিসাব';
+      if (dateStr === yesterday) return 'গতকালের হিসাব';
+      return formatDateBn(dateStr);
+    }
+
+    function loadRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            records = parsed;
+          }
+        }
+      } catch (e) {
+        records = {};
+      }
+    }
+
+    function saveRecords() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      } catch (e) {
+        // Ignore storage errors in restricted contexts
+      }
+      updateHistoryCount();
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2400);
+    }
+
+    function createCheckRow(item) {
+      const label = document.createElement('label');
+      label.className = 'check-row flex items-center gap-3 rounded-xl border border-[#243447] bg-[#0b1118] hover:bg-[#101924] px-3.5 py-3 cursor-pointer select-none';
+      label.dataset.itemId = item.id;
+
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      input.id = `chk-${item.id}`;
+      input.className = 'sr-only';
+
+      const box = document.createElement('span');
+      box.className = 'check-box h-5 w-5 rounded-md border border-slate-500 flex items-center justify-center shrink-0';
+      box.innerHTML = `<svg class="check-icon w-3.5 h-3.5 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+
+      const text = document.createElement('span');
+      text.className = 'text-sm sm:text-[15px] text-slate-200 leading-snug';
+      text.textContent = item.label;
+
+      input.addEventListener('change', () => {
+        label.classList.toggle('checked', input.checked);
+        updateLiveCounts();
+      });
+
+      label.appendChild(input);
+      label.appendChild(box);
+      label.appendChild(text);
+      return label;
+    }
+
+    function buildChecklists() {
+      const ibadahList = document.getElementById('ibadah-list');
+      IBADAH_ITEMS.forEach(item => ibadahList.appendChild(createCheckRow(item)));
+
+      const habitList = document.getElementById('habit-list');
+      HABIT_ITEMS.forEach(item => habitList.appendChild(createCheckRow(item)));
+
+      const extraList = document.getElementById('extra-check-list');
+      EXTRA_CHECK_ITEMS.forEach(item => extraList.appendChild(createCheckRow(item)));
+    }
+
+    function getFormState() {
+      const checks = {};
+      ALL_CHECK_IDS.forEach(id => {
+        const el = document.getElementById(`chk-${id}`);
+        checks[id] = Boolean(el && el.checked);
+      });
+      const studyRaw = document.getElementById('study-hours').value.trim();
+      const phoneRaw = document.getElementById('phone-hours').value.trim();
+      const achievement = document.getElementById('big-achievement').value.trim();
+
+      return {
+        date: currentDate,
+        checks,
+        studyRaw,
+        studyHours: parseHours(studyRaw),
+        phoneRaw,
+        phoneHours: parseHours(phoneRaw),
+        achievement,
+        savedAt: new Date().toISOString()
+      };
+    }
+
+    function applyFormState(data) {
+      ALL_CHECK_IDS.forEach(id => {
+        const el = document.getElementById(`chk-${id}`);
+        const checked = Boolean(data && data.checks && data.checks[id]);
+        if (el) {
+          el.checked = checked;
+          const row = el.closest('.check-row');
+          if (row) row.classList.toggle('checked', checked);
+        }
+      });
+
+      document.getElementById('study-hours').value = data && data.studyRaw ? data.studyRaw : '';
+      document.getElementById('phone-hours').value = data && data.phoneRaw ? data.phoneRaw : '';
+      document.getElementById('big-achievement').value = data && data.achievement ? data.achievement : '';
+      updateLiveCounts();
+    }
+
+    function updateLiveCounts() {
+      const ibadahDone = IBADAH_ITEMS.filter(i => document.getElementById(`chk-${i.id}`).checked).length;
+      const habitDone = HABIT_ITEMS.filter(i => document.getElementById(`chk-${i.id}`).checked).length;
+      const extraDone = EXTRA_CHECK_ITEMS.filter(i => document.getElementById(`chk-${i.id}`).checked).length;
+      const totalDone = ibadahDone + habitDone + extraDone;
+      const totalChecks = ALL_CHECK_IDS.length;
+      const pct = Math.round((totalDone / totalChecks) * 100);
+
+      document.getElementById('ibadah-badge').textContent = `${toBanglaDigits(ibadahDone)} / ${toBanglaDigits(IBADAH_ITEMS.length)}`;
+      document.getElementById('habit-badge').textContent = `${toBanglaDigits(habitDone)} / ${toBanglaDigits(HABIT_ITEMS.length)}`;
+      document.getElementById('live-check-count').textContent = `${toBanglaDigits(totalDone)} / ${toBanglaDigits(totalChecks)}`;
+      document.getElementById('live-progress-bar').style.width = `${pct}%`;
+    }
+
+    function computeMetrics(entry) {
+      const ibadahDone = IBADAH_ITEMS.filter(i => entry.checks[i.id]).length;
+      const fardList = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
+      const fardDone = fardList.filter(id => entry.checks[id]).length;
+      const habitDone = HABIT_ITEMS.filter(i => entry.checks[i.id]).length;
+      const waterDone = entry.checks.water ? 1 : 0;
+      const totalChecks = ibadahDone + habitDone + waterDone;
+
+      // Score out of 100:
+      // Ibadah: 50 pts (7 items)
+      // Habits & water: 20 pts (3 items)
+      // Study hours: 15 pts (target >= 3 hours)
+      // Low phone waste: 15 pts (<= 1h = 15, scales down to 0 at >= 5h)
+      const ibadahPts = (ibadahDone / 7) * 50;
+      const habitPts = ((habitDone + waterDone) / 3) * 20;
+      const studyPts = Math.min(1, entry.studyHours / 3) * 15;
+      const phonePts = Math.max(0, Math.min(1, (5 - entry.phoneHours) / 4)) * 15;
+      const score = Math.round(ibadahPts + habitPts + studyPts + phonePts);
+
+      return {
+        ibadahDone,
+        fardDone,
+        habitDone,
+        waterDone,
+        totalChecks,
+        studyHours: entry.studyHours,
+        phoneHours: entry.phoneHours,
+        score
+      };
+    }
+
+    function findPreviousRecord(dateStr) {
+      const prevDates = Object.keys(records)
+        .filter(d => d < dateStr)
+        .sort()
+        .reverse();
+      if (prevDates.length === 0) return null;
+      return records[prevDates[0]];
+    }
+
+    function renderAnalysis(entry) {
+      const m = computeMetrics(entry);
+      const section = document.getElementById('analysis-section');
+      section.classList.remove('hidden');
+
+      document.getElementById('analysis-date-tag').textContent = `• ${formatDateBn(entry.date)}`;
+      document.getElementById('analysis-score').textContent = toBanglaDigits(m.score);
+
+      const verdictEl = document.getElementById('analysis-verdict');
+      const subtitleEl = document.getElementById('analysis-subtitle');
+      if (m.score >= 85) {
+        verdictEl.textContent = 'মাশাআল্লাহ! দারুণ ও বরকতময় একটি দিন';
+        subtitleEl.textContent = 'ইবাদত, সময় ও আত্মনিয়ন্ত্রণে আপনি চমৎকার ধারাবাহিকতা বজায় রেখেছেন।';
+      } else if (m.score >= 65) {
+        verdictEl.textContent = 'ভালো অগ্রগতি, আরও একটু চেষ্টা করলে পূর্ণতা আসবে';
+        subtitleEl.textContent = 'মূল ভিত্তি ভালো ছিল; ছোট ঘাটতিগুলো পূরণ করলে আগামীকাল আরও সুন্দর হবে।';
+      } else if (m.score >= 40) {
+        verdictEl.textContent = 'মোটামুটি দিন—আগামীকাল ঘুরে দাঁড়ানোর সুযোগ আছে';
+        subtitleEl.textContent = 'গুরুত্বপূর্ণ ইবাদত ও সময়ের অপচয় নিয়ন্ত্রণে একটু বাড়তি মনোযোগ দিন।';
+      } else {
+        verdictEl.textContent = 'আজ কিছুটা ঘাটতি ছিল—নতুন উদ্যমে শুরু করুন';
+        subtitleEl.textContent = 'আত্মসমালোচনাই পরিবর্তনের প্রথম ধাপ। আগামীকাল অন্তত ফরজ ও মোবাইল নিয়ন্ত্রণ দিয়ে শুরু করুন।';
+      }
+
+      // Metric pills
+      const metricsWrap = document.getElementById('analysis-metrics');
+      metricsWrap.innerHTML = '';
+      const cards = [
+        { label: 'ইবাদত সম্পন্ন', value: `${toBanglaDigits(m.ibadahDone)} / ৭`, color: 'text-emerald-400' },
+        { label: 'পড়াশোনা', value: `${formatHoursBn(m.studyHours)} ঘণ্টা`, color: 'text-sky-400' },
+        { label: 'মোবাইল অপচয়', value: `${formatHoursBn(m.phoneHours)} ঘণ্টা`, color: m.phoneHours <= 1.5 ? 'text-emerald-400' : m.phoneHours <= 3 ? 'text-amber-400' : 'text-rose-400' },
+        { label: 'অভ্যাস ও পানি', value: `${toBanglaDigits(m.habitDone + m.waterDone)} / ৩`, color: 'text-teal-400' }
+      ];
+      cards.forEach(c => {
+        const div = document.createElement('div');
+        div.className = 'rounded-xl bg-[#0b1118] border border-[#1e2c3d] px-3 py-2.5';
+        div.innerHTML = `<div class="text-[11px] text-slate-400">${c.label}</div><div class="text-base sm:text-lg font-bold ${c.color} mt-0.5">${c.value}</div>`;
+        metricsWrap.appendChild(div);
+      });
+
+      // Strengths
+      const strengths = [];
+      if (m.fardDone === 5) {
+        strengths.push('পাঁচ ওয়াক্ত ফরজ নামাজ সম্পূর্ণ করেছেন।');
+      } else if (m.fardDone >= 3) {
+        strengths.push(`ফরজ নামাজের ${toBanglaDigits(m.fardDone)} ওয়াক্ত আদায় করেছেন।`);
+      }
+      if (entry.checks.tahajjud) strengths.push('তাহাজ্জুদ আদায় করে রাতের মূল্যবান ইবাদত করেছেন।');
+      if (entry.checks.quran) strengths.push('২০ মিনিট কুরআন তিলাওয়াত বজায় রেখেছেন।');
+      if (entry.studyHours >= 3) {
+        strengths.push(`${formatHoursBn(entry.studyHours)} ঘণ্টা মনোযোগী পড়াশোনা করেছেন।`);
+      } else if (entry.studyHours >= 1) {
+        strengths.push(`আজ ${formatHoursBn(entry.studyHours)} ঘণ্টা পড়াশোনার পেছনে ব্যয় করেছেন।`);
+      }
+      if (entry.phoneHours > 0 && entry.phoneHours <= 1.5) {
+        strengths.push(`মোবাইলে সময় অপচয় মাত্র ${formatHoursBn(entry.phoneHours)} ঘণ্টায় সীমাবদ্ধ রেখেছেন।`);
+      } else if (entry.phoneRaw && entry.phoneHours === 0) {
+        strengths.push('মোবাইলে সময় অপচয় করেননি—দুর্দান্ত আত্মনিয়ন্ত্রণ।');
+      }
+      if (entry.checks.noJunkFood) strengths.push('বাইরের বা অস্বাস্থ্যকর খাবার এড়িয়ে চলেছেন।');
+      if (entry.checks.goodBehavior) strengths.push('সবার সাথে সুন্দর আচরণ ও আত্মনিয়ন্ত্রণ বজায় রেখেছেন।');
+      if (entry.checks.water) strengths.push('পর্যাপ্ত পানি পান করে নিজের যত্ন নিয়েছেন।');
+
+      if (strengths.length === 0) {
+        strengths.push('আজকের হিসাব লিখে আত্মসমালোচনা করাটাই একটি ভালো উদ্যোগ।');
+      }
+
+      const strengthsEl = document.getElementById('strengths-list');
+      strengthsEl.innerHTML = strengths.map(s => `<li class="flex items-start gap-2"><span class="text-emerald-400 mt-0.5">•</span><span>${s}</span></li>`).join('');
+
+      // Gaps
+      const gaps = [];
+      const missedFard = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha']
+        .filter(id => !entry.checks[id])
+        .map(id => IBADAH_ITEMS.find(i => i.id === id).label);
+      if (missedFard.length > 0) {
+        gaps.push(`ফরজ নামাজ বাদ পড়েছে: ${missedFard.join(', ')}।`);
+      }
+      if (!entry.checks.tahajjud) gaps.push('তাহাজ্জুদ আদায় করা হয়নি।');
+      if (!entry.checks.quran) gaps.push('২০ মিনিট কুরআন তিলাওয়াত বাকি থেকে গেছে।');
+      if (entry.studyHours === 0) {
+        gaps.push('পড়াশোনার সময় উল্লেখ করা হয়নি বা আজ পড়া হয়নি।');
+      } else if (entry.studyHours < 2) {
+        gaps.push(`পড়াশোনার সময় কিছুটা কম (${formatHoursBn(entry.studyHours)} ঘণ্টা); আগামীকাল আরও বাড়ানোর চেষ্টা করুন।`);
+      }
+      if (entry.phoneHours > 2.5) {
+        gaps.push(`মোবাইলে সময় অপচয় বেশি হয়েছে (${formatHoursBn(entry.phoneHours)} ঘণ্টা)।`);
+      } else if (entry.phoneHours > 1.5) {
+        gaps.push(`মোবাইলে অপচয় (${formatHoursBn(entry.phoneHours)} ঘণ্টা) আরেকটু কমাতে পারেন।`);
+      }
+      if (!entry.checks.noJunkFood) gaps.push('বাইরের বা অস্বাস্থ্যকর খাবার এড়ানো যায়নি।');
+      if (!entry.checks.goodBehavior) gaps.push('আচরণ ও রাগ নিয়ন্ত্রণে আরও সতর্ক থাকা প্রয়োজন।');
+      if (!entry.checks.water) gaps.push('পর্যাপ্ত পানি পান করা হয়নি।');
+
+      if (gaps.length === 0) {
+        gaps.push('কোনো বড় ঘাটতি দেখা যায়নি। এই ধারাবাহিকতা ধরে রাখুন।');
+      }
+
+      const gapsEl = document.getElementById('gaps-list');
+      gapsEl.innerHTML = gaps.map(g => `<li class="flex items-start gap-2"><span class="text-rose-400 mt-0.5">•</span><span>${g}</span></li>`).join('');
+
+      // Achievement
+      const achBox = document.getElementById('achievement-box');
+      if (entry.achievement) {
+        document.getElementById('achievement-text').textContent = entry.achievement;
+        achBox.classList.remove('hidden');
+      } else {
+        achBox.classList.add('hidden');
+      }
+
+      // Comparison vs previous day
+      const prev = findPreviousRecord(entry.date);
+      const compareBody = document.getElementById('compare-body');
+      const compareDateLabel = document.getElementById('compare-date-label');
+
+      if (!prev) {
+        compareDateLabel.textContent = '';
+        compareBody.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="text-sm text-slate-300 leading-relaxed">
+              আগের দিনের কোনো হিসাব এখনো সংরক্ষিত নেই। আগামীকাল আবার সাবমিট করলে বা গতকালের হিসাব যোগ করলে এখানে সরাসরি পরিবর্তন দেখা যাবে।
+            </p>
+            <button id="btn-jump-yesterday" type="button" class="shrink-0 px-3.5 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-300 text-xs font-medium transition-colors">
+              গতকালের হিসাব যোগ করুন
+            </button>
+          </div>
+        `;
+        const btnJump = document.getElementById('btn-jump-yesterday');
+        if (btnJump) {
+          btnJump.addEventListener('click', () => {
+            setDate(shiftDateStr(entry.date, -1));
+            showToast('গতকালের তারিখ খোলা হয়েছে');
+          });
+        }
+      } else {
+        const pm = computeMetrics(prev);
+        compareDateLabel.textContent = `তুলনা: ${formatDateBn(prev.date)}`;
+
+        const diffBadge = (diff, unit, invertGood = false) => {
+          const rounded = Math.round(diff * 10) / 10;
+          if (rounded === 0) {
+            return `<span class="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">অপরিবর্তিত</span>`;
+          }
+          const isPositive = invertGood ? rounded < 0 : rounded > 0;
+          const sign = rounded > 0 ? '+' : '-';
+          const absText = formatHoursBn(Math.abs(rounded));
+          const cls = isPositive
+            ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+            : 'bg-rose-500/15 text-rose-300 border border-rose-500/30';
+          const word = rounded > 0 ? 'বেড়েছে' : 'কমেছে';
+          return `<span class="text-xs px-2 py-0.5 rounded-full ${cls}">${sign}${absText}${unit} ${word}</span>`;
+        };
+
+        const rows = [
+          {
+            label: 'সামগ্রিক স্কোর',
+            prev: `${toBanglaDigits(pm.score)}`,
+            curr: `${toBanglaDigits(m.score)}`,
+            badge: diffBadge(m.score - pm.score, ' পয়েন্ট')
+          },
+          {
+            label: 'ইবাদত সম্পন্ন',
+            prev: `${toBanglaDigits(pm.ibadahDone)}/৭`,
+            curr: `${toBanglaDigits(m.ibadahDone)}/৭`,
+            badge: diffBadge(m.ibadahDone - pm.ibadahDone, 'টি')
+          },
+          {
+            label: 'পড়াশোনা',
+            prev: `${formatHoursBn(pm.studyHours)} ঘ.`,
+            curr: `${formatHoursBn(m.studyHours)} ঘ.`,
+            badge: diffBadge(m.studyHours - pm.studyHours, ' ঘ.')
+          },
+          {
+            label: 'মোবাইল অপচয়',
+            prev: `${formatHoursBn(pm.phoneHours)} ঘ.`,
+            curr: `${formatHoursBn(m.phoneHours)} ঘ.`,
+            badge: diffBadge(m.phoneHours - pm.phoneHours, ' ঘ.', true)
+          },
+          {
+            label: 'অভ্যাস ও পানি',
+            prev: `${toBanglaDigits(pm.habitDone + pm.waterDone)}/৩`,
+            curr: `${toBanglaDigits(m.habitDone + m.waterDone)}/৩`,
+            badge: diffBadge((m.habitDone + m.waterDone) - (pm.habitDone + pm.waterDone), 'টি')
+          }
+        ];
+
+        compareBody.innerHTML = `<div class="space-y-2.5">` + rows.map(r => `
+          <div class="flex flex-wrap items-center justify-between gap-2 text-sm border-b border-[#182433] last:border-b-0 pb-2 last:pb-0">
+            <span class="text-slate-300 font-medium">${r.label}</span>
+            <div class="flex items-center gap-2.5">
+              <span class="text-xs text-slate-400">${r.prev} → <strong class="text-slate-100">${r.curr}</strong></span>
+              ${r.badge}
+            </div>
+          </div>
+        `).join('') + `</div>`;
+      }
+
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function buildPlainSummaryText(entry) {
+      const m = computeMetrics(entry);
+      const prev = findPreviousRecord(entry.date);
+      const lines = [
+        `দৈনিক আত্মসমালোচনা (${formatDateBn(entry.date)})`,
+        `স্কোর: ${toBanglaDigits(m.score)}/১০০`,
+        `ইবাদত: ${toBanglaDigits(m.ibadahDone)}/৭`,
+        `পড়াশোনা: ${formatHoursBn(m.studyHours)} ঘণ্টা`,
+        `মোবাইল অপচয়: ${formatHoursBn(m.phoneHours)} ঘণ্টা`,
+        `অভ্যাস ও পানি: ${toBanglaDigits(m.habitDone + m.waterDone)}/৩`
+      ];
+      if (entry.achievement) {
+        lines.push(`সেরা অর্জন: ${entry.achievement}`);
+      }
+      if (prev) {
+        const pm = computeMetrics(prev);
+        const scoreDiff = m.score - pm.score;
+        const diffStr = scoreDiff === 0 ? 'অপরিবর্তিত' : `${scoreDiff > 0 ? '+' : ''}${toBanglaDigits(scoreDiff)} পয়েন্ট`;
+        lines.push(`আগের দিনের (${formatDateBn(prev.date)}) তুলনায় স্কোর: ${diffStr}`);
+      }
+      return lines.join('\n');
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('সারসংক্ষেপ কপি হয়েছে');
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('সারসংক্ষেপ কপি হয়েছে');
+      } catch (e) {
+        showToast('কপি করা যায়নি');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function updateHistoryCount() {
+      const count = Object.keys(records).length;
+      document.getElementById('history-count').textContent = toBanglaDigits(count);
+    }
+
+    function renderHistory() {
+      const list = document.getElementById('history-list');
+      const dates = Object.keys(records).sort().reverse();
+      if (dates.length === 0) {
+        list.innerHTML = `
+          <div class="rounded-xl border border-dashed border-[#243447] bg-[#0b1118] p-8 text-center">
+            <p class="text-sm text-slate-400">এখনো কোনো দিনের হিসাব সংরক্ষণ করা হয়নি।</p>
+            <button id="btn-go-checklist" type="button" class="mt-3 px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/35 text-emerald-300 text-sm font-medium transition-colors">
+              আজকের হিসাব শুরু করুন
+            </button>
+          </div>
+        `;
+        const btn = document.getElementById('btn-go-checklist');
+        if (btn) btn.addEventListener('click', () => switchTab('today'));
+        return;
+      }
+
+      list.innerHTML = '';
+      dates.forEach((d, idx) => {
+        const entry = records[d];
+        const m = computeMetrics(entry);
+        const prevEntry = dates[idx + 1] ? records[dates[idx + 1]] : null;
+        let diffChip = '';
+        if (prevEntry) {
+          const pm = computeMetrics(prevEntry);
+          const diff = m.score - pm.score;
+          if (diff > 0) diffChip = `<span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300">+${toBanglaDigits(diff)}</span>`;
+          else if (diff < 0) diffChip = `<span class="text-[11px] px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300">${toBanglaDigits(diff)}</span>`;
+          else diffChip = `<span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-400">০</span>`;
+        }
+
+        const item = document.createElement('div');
+        item.className = 'rounded-xl bg-[#0b1118] border border-[#1e2c3d] hover:border-emerald-500/35 p-3.5 transition-colors';
+        item.innerHTML = `
+          <div class="flex items-start justify-between gap-3">
+            <button type="button" class="text-left flex-1 min-w-0" data-open-date="${d}">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-semibold text-slate-100 text-sm sm:text-base">${formatDateBn(d)}</span>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-semibold">${toBanglaDigits(m.score)}/১০০</span>
+                ${diffChip}
+              </div>
+              <div class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-400 mt-1.5">
+                <span>ইবাদত: ${toBanglaDigits(m.ibadahDone)}/৭</span>
+                <span>পড়া: ${formatHoursBn(m.studyHours)} ঘ.</span>
+                <span>মোবাইল: ${formatHoursBn(m.phoneHours)} ঘ.</span>
+                <span>অভ্যাস/পানি: ${toBanglaDigits(m.habitDone + m.waterDone)}/৩</span>
+              </div>
+              ${entry.achievement ? `<p class="text-xs text-amber-200/90 mt-1.5 truncate">অর্জন: ${escapeHtml(entry.achievement)}</p>` : ''}
+            </button>
+            <button type="button" data-delete-date="${d}" aria-label="মুছে ফেলুন" class="h-8 w-8 rounded-lg bg-[#121b26] hover:bg-rose-500/20 border border-[#243447] hover:border-rose-500/40 text-slate-400 hover:text-rose-300 flex items-center justify-center shrink-0 transition-colors">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+            </button>
+          </div>
+        `;
+        list.appendChild(item);
+      });
+
+      list.querySelectorAll('[data-open-date]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetDate = btn.getAttribute('data-open-date');
+          setDate(targetDate);
+          switchTab('today');
+          if (records[targetDate]) {
+            renderAnalysis(records[targetDate]);
+          }
+        });
+      });
+
+      list.querySelectorAll('[data-delete-date]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetDate = btn.getAttribute('data-delete-date');
+          delete records[targetDate];
+          saveRecords();
+          renderHistory();
+          if (targetDate === currentDate) {
+            applyFormState(null);
+            document.getElementById('analysis-section').classList.add('hidden');
+          }
+          showToast(`${formatDateBn(targetDate)}-এর হিসাব মুছে ফেলা হয়েছে`);
+        });
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function switchTab(tab) {
+      const todayView = document.getElementById('view-today');
+      const historyView = document.getElementById('view-history');
+      const btnToday = document.getElementById('tab-today');
+      const btnHistory = document.getElementById('tab-history');
+
+      if (tab === 'today') {
+        todayView.classList.remove('hidden');
+        historyView.classList.add('hidden');
+        btnToday.className = 'px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+        btnHistory.className = 'px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors text-slate-400 hover:text-slate-200 border border-transparent';
+      } else {
+        todayView.classList.add('hidden');
+        historyView.classList.remove('hidden');
+        btnHistory.className = 'px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+        btnToday.className = 'px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors text-slate-400 hover:text-slate-200 border border-transparent';
+        renderHistory();
+      }
+    }
+
+    function setDate(dateStr) {
+      if (!dateStr) return;
+      currentDate = dateStr;
+      document.getElementById('entry-date').value = currentDate;
+      document.getElementById('date-label').textContent = getRelativeDateNote(currentDate);
+      document.getElementById('reset-confirm').classList.add('hidden');
+
+      const existing = records[currentDate];
+      if (existing) {
+        applyFormState(existing);
+        renderAnalysis(existing);
+      } else {
+        applyFormState(null);
+        document.getElementById('analysis-section').classList.add('hidden');
+      }
+    }
+
+    function init() {
+      loadRecords();
+      buildChecklists();
+      updateHistoryCount();
+
+      const dateInput = document.getElementById('entry-date');
+      dateInput.value = currentDate;
+      document.getElementById('date-label').textContent = getRelativeDateNote(currentDate);
+
+      if (records[currentDate]) {
+        applyFormState(records[currentDate]);
+        renderAnalysis(records[currentDate]);
+      } else {
+        updateLiveCounts();
+      }
+
+      dateInput.addEventListener('change', e => {
+        if (e.target.value) setDate(e.target.value);
+      });
+
+      document.getElementById('btn-prev-day').addEventListener('click', () => {
+        setDate(shiftDateStr(currentDate, -1));
+      });
+
+      document.getElementById('btn-next-day').addEventListener('click', () => {
+        setDate(shiftDateStr(currentDate, 1));
+      });
+
+      document.getElementById('tab-today').addEventListener('click', () => switchTab('today'));
+      document.getElementById('tab-history').addEventListener('click', () => switchTab('history'));
+
+      document.getElementById('btn-log-yesterday').addEventListener('click', () => {
+        setDate(shiftDateStr(getLocalTodayStr(), -1));
+        switchTab('today');
+        showToast('গতকালের তারিখ খোলা হয়েছে');
+      });
+
+      // Live hint updates for inputs
+      document.getElementById('study-hours').addEventListener('input', e => {
+        const val = parseHours(e.target.value);
+        const hint = document.getElementById('study-hint');
+        hint.textContent = e.target.value.trim()
+          ? `হিসাব করা হয়েছে: ${formatHoursBn(val)} ঘণ্টা`
+          : 'বাংলা বা ইংরেজি সংখ্যা লিখতে পারবেন';
+      });
+
+      document.getElementById('phone-hours').addEventListener('input', e => {
+        const val = parseHours(e.target.value);
+        const hint = document.getElementById('phone-hint');
+        hint.textContent = e.target.value.trim()
+          ? `হিসাব করা হয়েছে: ${formatHoursBn(val)} ঘণ্টা`
+          : 'যত কম হবে তত ভালো';
+      });
+
+      // Form Submit
+      document.getElementById('muhasabah-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const entry = getFormState();
+        records[currentDate] = entry;
+        saveRecords();
+        renderAnalysis(entry);
+        showToast('হিসাব সংরক্ষিত ও বিশ্লেষণ তৈরি হয়েছে');
+      });
+
+      // Reset flow (in-page confirmation)
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        document.getElementById('reset-confirm').classList.remove('hidden');
+      });
+      document.getElementById('btn-reset-no').addEventListener('click', () => {
+        document.getElementById('reset-confirm').classList.add('hidden');
+      });
+      document.getElementById('btn-reset-yes').addEventListener('click', () => {
+        applyFormState(null);
+        delete records[currentDate];
+        saveRecords();
+        document.getElementById('analysis-section').classList.add('hidden');
+        document.getElementById('reset-confirm').classList.add('hidden');
+        document.getElementById('study-hint').textContent = 'বাংলা বা ইংরেজি সংখ্যা লিখতে পারবেন';
+        document.getElementById('phone-hint').textContent = 'যত কম হবে তত ভালো';
+        showToast('এই তারিখের তথ্য মুছে ফেলা হয়েছে');
+      });
+
+      // Copy summary
+      document.getElementById('btn-copy-summary').addEventListener('click', () => {
+        const entry = records[currentDate] || getFormState();
+        copyText(buildPlainSummaryText(entry));
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
