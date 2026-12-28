@@ -16,7 +16,7 @@ self.addEventListener("notificationclick", (event) => {
         }
       }
       if (self.clients.openWindow) {
-        return self.clients.openWindow("/index.html");
+        return self.clients.openWindow("./index.html");
       }
     })
   );

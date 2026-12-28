@@ -2,7 +2,7 @@
   "name": "Study Squad - Smart Study Time Tracker",
   "short_name": "Study Squad",
   "description": "Track your study time, stay motivated, and study together.",
-  "start_url": "/index.html",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#101827",
   "theme_color": "#101827",
